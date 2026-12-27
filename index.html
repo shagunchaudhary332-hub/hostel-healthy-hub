@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f31">
+  <meta name="description" content="Hostel Healthy Hub helps students discover affordable healthy food, shop together and learn healthy habits.">
+
+  <title>Hostel Healthy Hub | Eat Healthy. Learn More.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background decoration -->
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">🌱</span>
+      <span>Hostel<span class="brand-highlight">Healthy</span>Hub</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#features">Why Us</a>
+      <a href="#store">Healthy Store</a>
+      <a href="#community">Community</a>
+      <a href="#learn">Learn & Earn</a>
+    </nav>
+
+    <a href="#store" class="nav-cta">Explore Hub <span>↗</span></a>
+  </header>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero section-padding" id="home">
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          MADE FOR THE HOSTEL LIFE
+        </div>
+
+        <h1>
+          Your hostel life.<br>
+          Your <span class="text-gradient">healthier</span><br>
+          chapter.
+        </h1>
+
+        <p class="hero-description">
+          Eat better, shop smarter, learn something new and grow
+          together. Your campus wellness community starts here.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#store" class="btn btn-primary">
+            Explore Healthy Store <span>→</span>
+          </a>
+          <a href="#learn" class="btn btn-secondary">
+            Discover More <span>↗</span>
+          </a>
+        </div>
+
+        <div class="hero-social-proof">
+          <div class="avatar-stack">
+            <span>👩🏻</span>
+            <span>👨🏽</span>
+            <span>👩🏽</span>
+            <span>👨🏻</span>
+          </div>
+          <div>
+            <strong>Students first. Always.</strong>
+            <small>A community built around better living.</small>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 3D VISUAL SCENE -->
+      <div class="hero-visual" id="heroVisual">
+
+        <div class="visual-glow"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="scene-label label-top">
+          <span class="label-icon">✦</span>
+          <span>Fuel your potential</span>
+        </div>
+
+        <!-- Main floating food composition -->
+        <div class="food-scene">
+
+          <div class="food-plate">
+            <div class="plate-inner">
+              <div class="food-leaf leaf-one"></div>
+              <div class="food-leaf leaf-two"></div>
+              <div class="food-leaf leaf-three"></div>
+              <div class="food-tomato"></div>
+              <div class="food-orange"></div>
+              <div class="food-grain"></div>
+              <div class="food-avocado">
+                <div class="avocado-seed"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fruit fruit-apple">🍎</div>
+          <div class="fruit fruit-orange">🍊</div>
+          <div class="fruit fruit-avocado">🥑</div>
+          <div class="fruit fruit-banana">🍌</div>
+          <div class="fruit fruit-broccoli">🥦</div>
+
+          <div class="sparkle sparkle-one">✦</div>
+          <div class="sparkle sparkle-two">✧</div>
+          <div class="sparkle sparkle-three">✦</div>
+        </div>
+
+        <!-- Floating information cards -->
+        <div class="float-card nutrition-card">
+          <div class="mini-icon green-icon">🥗</div>
+          <div>
+            <strong>Eat fresh</strong>
+            <small>Feel your best</small>
+          </div>
+          <span class="card-check">✓</span>
+        </div>
+
+        <div class="float-card study-card">
+          <div class="mini-icon orange-icon">📚</div>
+          <div>
+            <strong>Learn daily</strong>
+            <small>Grow your skills</small>
+          </div>
+        </div>
+
+        <div class="float-card community-card">
+          <span class="community-emoji">🤝</span>
+          <div>
+            <strong>Grow together</strong>
+            <small>Stronger as a community</small>
+          </div>
+        </div>
+
+        <div class="scene-label label-bottom">
+          <span class="pulse-ring"></span>
+          Small habits. Big changes.
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- HOSTEL SELECTOR -->
+    <section class="hostel-strip">
+      <div class="hostel-strip-inner">
+        <div class="hostel-intro">
+          <span class="location-icon">⌖</span>
+          <div>
+            <strong>Find your hostel hub</strong>
+            <small>Start with your campus community</small>
+          </div>
+        </div>
+
+        <div class="hostel-select-wrap">
+          <select id="hostelSelect" aria-label="Select your hostel">
+            <option value="">Select your hostel</option>
+            <option value="Green Valley Hostel">Green Valley Hostel</option>
+            <option value="Sunrise Boys Hostel">Sunrise Boys Hostel</option>
+            <option value="Campus Girls Hostel">Campus Girls Hostel</option>
+            <option value="University Hostel">University Hostel</option>
+            <option value="Other Hostel">Other Hostel</option>
+          </select>
+          <span>⌄</span>
+        </div>
+
+        <button class="strip-button" id="saveHostel">Set my hub →</button>
+      </div>
+      <p class="hostel-message" id="hostelMessage" aria-live="polite"></p>
+    </section>
+
+
+    <!-- VALUE / STATS -->
+    <section class="stats-section section-padding" id="features">
+      <div class="stats-heading reveal">
+        <span class="section-kicker">A BETTER WAY TO LIVE</span>
+        <h2>More than a store.<br><span>A student movement.</span></h2>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card reveal">
+          <span class="stat-emoji">🥑</span>
+          <h3>Healthy choices</h3>
+          <p>Discover snacks, fruits and everyday essentials that fit student budgets.</p>
+        </article>
+
+        <article class="stat-card reveal">
+          <span class="stat-emoji">🛒</span>
+          <h3>Shop together</h3>
+          <p>Combine shopping with friends and make everyday purchases easier.</p>
+        </article>
+
+        <article class="stat-card reveal">
+          <span class="stat-emoji">🧠</span>
+          <h3>Learn & grow</h3>
+          <p>Explore quizzes, build knowledge and earn points while learning.</p>
+        </article>
+
+        <article class="stat-card reveal">
+          <span class="stat-emoji">🌍</span>
+          <h3>Student powered</h3>
+          <p>Build a helpful campus community through student-managed stores.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- STORE SECTION -->
+    <section class="store-section section-padding" id="store">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">THE HEALTHY CORNER</span>
+          <h2>Good food. <span>Good mood.</span></h2>
+          <p>Little things that make hostel living healthier.</p>
+        </div>
+        <a href="products.html" class="text-link">View all products ↗</a>
+      </div>
+
+      <div class="search-box reveal">
+        <span>⌕</span>
+        <input id="productSearch" type="search" placeholder="Search fruits, oats, snacks and more..." aria-label="Search products">
+        <button id="searchButton">Search</button>
+      </div>
+
+      <p class="search-message" id="searchMessage" aria-live="polite"></p>
+
+      <div class="product-grid" id="productGrid">
+
+        <article class="product-card reveal" data-name="fresh apples fruit">
+          <div class="product-art apple-art">
+            <span>🍎</span>
+            <small>FRESH PICK</small>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Fresh fruits</span>
+            <h3>Fresh Apples</h3>
+            <div class="product-bottom">
+              <strong>₹80 <small>/ 500g</small></strong>
+              <button class="add-button" data-product="Fresh Apples" aria-label="Add Fresh Apples">+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-name="oats breakfast healthy">
+          <div class="product-art oats-art">
+            <span>🥣</span>
+            <small>ENERGY START</small>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Breakfast</span>
+            <h3>Rolled Oats</h3>
+            <div class="product-bottom">
+              <strong>₹65 <small>/ 500g</small></strong>
+              <button class="add-button" data-product="Rolled Oats" aria-label="Add Rolled Oats">+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-name="almonds dry fruits nuts">
+          <div class="product-art nuts-art">
+            <span>🥜</span>
+            <small>POWER SNACK</small>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Dry fruits</span>
+            <h3>Almonds</h3>
+            <div class="product-bottom">
+              <strong>₹120 <small>/ 200g</small></strong>
+              <button class="add-button" data-product="Almonds" aria-label="Add Almonds">+</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" data-name="banana fruit snack">
+          <div class="product-art banana-art">
+            <span>🍌</span>
+            <small>DAILY FUEL</small>
+          </div>
+          <div class="product-info">
+            <span class="product-category">Fresh fruits</span>
+            <h3>Bananas</h3>
+            <div class="product-bottom">
+              <strong>₹40 <small>/ dozen</small></strong>
+              <button class="add-button" data-product="Bananas" aria-label="Add Bananas">+</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="demo-note">
+        <span>ⓘ</span> Sample products and prices for the website demo. Actual store inventory will be connected later.
+      </div>
+    </section>
+
+
+    <!-- COMMUNITY SECTION -->
+    <section class="community-section section-padding" id="community">
+      <div class="community-visual reveal">
+        <div class="community-circle circle-back"></div>
+        <div class="community-circle circle-front"></div>
+
+        <div class="community-illustration">
+          <span class="person person-one">🧑🏻‍🎓</span>
+          <span class="person person-two">👩🏽‍🎓</span>
+          <span class="person person-three">👨🏾‍🎓</span>
+          <span class="person person-four">👩🏻‍🎓</span>
+          <span class="community-food">🥗</span>
+          <span class="community-book">📖</span>
+        </div>
+
+        <div class="community-bubble bubble-one">Better together ✨</div>
+        <div class="community-bubble bubble-two">Shared shopping 🛍️</div>
+      </div>
+
+      <div class="community-copy reveal">
+        <span class="section-kicker">YOUR PEOPLE. YOUR COMMUNITY.</span>
+        <h2>Hostel life is better <span>together.</span></h2>
+        <p>
+          Bring your friends into one shared shopping experience.
+          Everyone adds their own items, sees their share and
+          contributes to one combined order.
+        </p>
+
+        <ul class="check-list">
+          <li><span>✓</span> Create a group shopping list</li>
+          <li><span>✓</span> Share expenses transparently</li>
+          <li><span>✓</span> Support student-managed stores</li>
+        </ul>
+
+        <a href="group-shopping.html" class="btn btn-primary">Discover group shopping →</a>
+      </div>
+    </section>
+
+
+    <!-- LEARN SECTION -->
+    <section class="learn-section section-padding" id="learn">
+      <div class="learn-content reveal">
+        <span class="section-kicker">FEED YOUR MIND TOO</span>
+        <h2>Healthy body.<br><span>Curious mind.</span></h2>
+        <p>
+          Your growth doesn't stop at food. Take fun quizzes based
+          on your course, learn new things and collect points as you progress.
+        </p>
+
+        <div class="course-pills">
+          <span>BCA</span>
+          <span>B.Tech</span>
+          <span>B.Sc</span>
+          <span>More courses</span>
+        </div>
+
+        <a href="learn.html" class="btn btn-light">Explore Learn & Earn →</a>
+      </div>
+
+      <div class="learn-visual reveal">
+        <div class="book-3d">
+          <div class="book-cover">
+            <span>✦</span>
+            <strong>GROW<br>EVERY<br>DAY</strong>
+            <small>LEARN & EARN</small>
+          </div>
+          <div class="book-pages"></div>
+        </div>
+
+        <div class="learn-float quiz-float">
+          <span>🧠</span>
+          <div><strong>Daily quiz</strong><small>Challenge yourself</small></div>
+        </div>
+
+        <div class="learn-float points-float">
+          <span>🏆</span>
+          <div><strong>Earn points</strong><small>Celebrate progress</small></div>
+        </div>
+
+        <span class="learn-star star-one">✦</span>
+        <span class="learn-star star-two">✧</span>
+      </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="final-cta section-padding">
+      <div class="cta-orb"></div>
+      <div class="cta-content reveal">
+        <span class="section-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h2>Make your hostel days<br>count for <span>more.</span></h2>
+        <p>Better habits. Smarter shopping. Stronger student communities.</p>
+        <a href="#store" class="btn btn-light">Let's get started →</a>
+      </div>
+      <div class="cta-decoration">🌿</div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <a href="#" class="brand footer-brand">
+        <span class="brand-icon">🌱</span>
+        <span>Hostel<span class="brand-highlight">Healthy</span>Hub</span>
+      </a>
+      <p>Eat Healthy. Learn More. Grow Together.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#store">Store</a>
+        <a href="#community">Community</a>
+        <a href="#learn">Learn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Hostel Healthy Hub</span>
+      <span>Built for students, powered by community 🌱</span>
+    </div>
+  </footer>
+
+
+  <!-- CART FEEDBACK -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
