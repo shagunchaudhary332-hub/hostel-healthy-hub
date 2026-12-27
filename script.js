@@ -1,213 +1,204 @@
 
-// HOSTEL HEALTHY HUB
-// Homepage interactions
+// HOSTEL HEALTHY HUB - MAIN JAVASCRIPT
 
-document.addEventListener("DOMContentLoaded", () => {
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const toast = document.getElementById("toast");
 
-  // 1. MOBILE NAVIGATION
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+let soundEnabled = false;
+let audioContext = null;
+let toastTimer;
 
-  menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-  });
+// ---------------------------
+// MOBILE NAVIGATION
+// ---------------------------
 
-  // Close mobile menu after clicking a navigation link
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-    });
-  });
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
 
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "✕" : "☰";
 
-  // 2. HOSTEL SELECTION
-  const hostelSelect = document.getElementById("hostelSelect");
-  const saveHostel = document.getElementById("saveHostel");
-  const hostelMessage = document.getElementById("hostelMessage");
-
-  // Restore saved hostel
-  const savedHostel = localStorage.getItem("hhhHostel");
-
-  if (savedHostel) {
-    hostelSelect.value = savedHostel;
-    hostelMessage.textContent = "Your selected hub: " + savedHostel;
-  }
-
-  saveHostel.addEventListener("click", () => {
-    const hostel = hostelSelect.value;
-
-    if (!hostel) {
-      hostelMessage.textContent = "Please select your hostel first.";
-      return;
-    }
-
-    localStorage.setItem("hhhHostel", hostel);
-    hostelMessage.textContent = "Your hub is set to " + hostel + " ✓";
-    showToast("Hostel hub selected successfully!");
-  });
-
-
-  // 3. PRODUCT SEARCH
-  const productSearch = document.getElementById("productSearch");
-  const searchButton = document.getElementById("searchButton");
-  const searchMessage = document.getElementById("searchMessage");
-  const productCards = document.querySelectorAll(".product-card");
-
-  function searchProducts() {
-    const query = productSearch.value.trim().toLowerCase();
-    let visibleCount = 0;
-
-    productCards.forEach(card => {
-      const productName = card.dataset.name.toLowerCase();
-      const matches = productName.includes(query);
-
-      card.style.display = matches ? "" : "none";
-
-      if (matches) visibleCount++;
-    });
-
-    if (!query) {
-      searchMessage.textContent = "";
-    } else if (visibleCount === 0) {
-      searchMessage.textContent = "No matching demo products found.";
-    } else {
-      searchMessage.textContent =
-        visibleCount + " product(s) found.";
-    }
-  }
-
-  searchButton.addEventListener("click", searchProducts);
-
-  productSearch.addEventListener("input", searchProducts);
-
-  productSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      searchProducts();
-    }
-  });
-
-
-  // 4. DEMO SHOPPING CART
-  function getCart() {
-    try {
-      const savedCart = JSON.parse(
-        localStorage.getItem("hhhCart") || "[]"
-      );
-
-      return Array.isArray(savedCart) ? savedCart : [];
-    } catch (error) {
-      return [];
-    }
-  }
-
-  function saveCart(cart) {
-    localStorage.setItem("hhhCart", JSON.stringify(cart));
-  }
-
-  document.querySelectorAll(".add-button").forEach(button => {
-    button.addEventListener("click", () => {
-      const productName = button.dataset.product;
-      const cart = getCart();
-
-      const existingItem = cart.find(
-        item => item.name === productName
-      );
-
-      if (existingItem) {
-        existingItem.quantity += 1;
-      } else {
-        cart.push({
-          name: productName,
-          quantity: 1
-        });
-      }
-
-      saveCart(cart);
-
-      showToast(productName + " added to your demo cart!");
-
-      button.textContent = "✓";
-
-      setTimeout(() => {
-        button.textContent = "+";
-      }, 900);
-    });
-  });
-
-
-  // 5. TOAST NOTIFICATION
-  const toast = document.getElementById("toast");
-  let toastTimer;
-
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2600);
-  }
-
-
-  // 6. SCROLL REVEAL ANIMATIONS
-  const revealElements = document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12
-    });
-
-    revealElements.forEach(element => {
-      observer.observe(element);
-    });
-  } else {
-    revealElements.forEach(element => {
-      element.classList.add("visible");
-    });
-  }
-
-
-  // 7. 3D MOUSE MOVEMENT
-  const heroVisual = document.getElementById("heroVisual");
-
-  const canHover = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  ).matches;
-
-  if (canHover) {
-    heroVisual.addEventListener("mousemove", event => {
-      const rect = heroVisual.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-      heroVisual.style.transform =
-        `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
-    });
-
-    heroVisual.addEventListener("mouseleave", () => {
-      heroVisual.style.transform = "rotateY(0deg) rotateX(0deg)";
-    });
-  }
-
-
-  // 8. FOOTER YEAR
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-  // 9. WELCOME MESSAGE
-  console.log(
-    "🌱 Welcome to Hostel Healthy Hub!"
-  );
-
+  playSound(450, 0.07);
 });
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// ---------------------------
+// TOAST NOTIFICATIONS
+// ---------------------------
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+// ---------------------------
+// SOUND EFFECTS
+// ---------------------------
+
+function playSound(frequency = 520, duration = 0.1) {
+  if (!soundEnabled) return;
+
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    audioContext ??= new AudioContextClass();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+
+  } catch (error) {
+    console.log("Sound is unavailable in this browser.");
+  }
+}
+
+const soundToggle = document.getElementById("soundToggle");
+
+soundToggle.addEventListener("click", async () => {
+  soundEnabled = !soundEnabled;
+
+  soundToggle.textContent = soundEnabled ? "🔔" : "🔇";
+
+  if (soundEnabled) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (AudioContextClass) {
+      audioContext ??= new AudioContextClass();
+      if (audioContext.state === "suspended") {
+        await audioContext.resume();
+      }
+    }
+
+    playSound(650, 0.15);
+    showToast("Sound effects enabled!");
+  } else {
+    showToast("Sound effects muted.");
+  }
+});
+
+// ---------------------------
+// HOSTEL SELECTION
+// ---------------------------
+
+const hostelSelect = document.getElementById("hostelSelect");
+const saveHostel = document.getElementById("saveHostel");
+
+const savedHostel = localStorage.getItem("hhhHostel");
+
+if (savedHostel) {
+  hostelSelect.value = savedHostel;
+}
+
+saveHostel.addEventListener("click", () => {
+  const hostel = hostelSelect.value;
+
+  if (!hostel) {
+    showToast("Please select your hostel first.");
+    playSound(220, 0.12);
+    return;
+  }
+
+  localStorage.setItem("hhhHostel", hostel);
+
+  showToast(`Welcome to ${hostel}!`);
+  playSound(650, 0.15);
+});
+
+// ---------------------------
+// DEMO SHOPPING CART
+// ---------------------------
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem("hhhCart")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function addToCart(productName) {
+  const cart = getCart();
+
+  const existing = cart.find(item => item.name === productName);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      name: productName,
+      quantity: 1
+    });
+  }
+
+  localStorage.setItem("hhhCart", JSON.stringify(cart));
+
+  showToast(`${productName} added to your cart!`);
+  playSound(700, 0.12);
+}
+
+document.querySelectorAll(".add-cart").forEach(button => {
+  button.addEventListener("click", () => {
+    addToCart(button.dataset.name);
+
+    button.textContent = "✓";
+
+    setTimeout(() => {
+      button.textContent = "+";
+    }, 700);
+  });
+});
+
+// ---------------------------
+// BUTTON CLICK FEEDBACK
+// ---------------------------
+
+document.querySelectorAll(".btn").forEach(button => {
+  button.addEventListener("click", () => {
+    playSound(500, 0.07);
+  });
+});
+
+// ---------------------------
+// FOOTER YEAR
+// ---------------------------
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+console.log("Hostel Healthy Hub loaded successfully 🌿");
