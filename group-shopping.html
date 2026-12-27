@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f31">
+  <title>Group Shopping | Hostel Healthy Hub</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="group-shopping.css">
+</head>
+
+<body>
+  <header class="group-navbar">
+    <a href="index.html" class="group-brand">
+      <span class="brand-leaf">🌿</span>
+      <span>
+        HOSTEL HEALTHY HUB
+        <small>Eat Well. Live Well.</small>
+      </span>
+    </a>
+
+    <button class="group-menu-toggle" id="groupMenuToggle"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="group-nav" id="groupNav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Store</a>
+      <a href="group-shopping.html" class="active">Group Shopping</a>
+      <a href="learn.html">Learn & Earn</a>
+      <a href="index.html#profile">My Profile</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="group-hero">
+      <div class="group-hero-content">
+        <span class="eyebrow">SHOP TOGETHER. SAVE TOGETHER.</span>
+        <h1>Good things are <span>better together.</span></h1>
+        <p>
+          Create a shopping group with your hostel friends,
+          collect everyone's needs and plan one smarter shopping trip.
+        </p>
+
+        <div class="hero-points">
+          <span>🤝 Shared shopping</span>
+          <span>🛒 One combined list</span>
+          <span>💚 Budget friendly</span>
+        </div>
+
+        <a href="#createGroup" class="group-primary-link">
+          Start a Group →
+        </a>
+      </div>
+
+      <div class="group-hero-art" aria-label="Shopping basket illustration">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-basket">🧺</div>
+        <span class="floating-fruit fruit-one">🍎</span>
+        <span class="floating-fruit fruit-two">🍌</span>
+        <span class="floating-fruit fruit-three">🥑</span>
+        <span class="floating-fruit fruit-four">🍊</span>
+        <div class="floating-note">Friends + Fresh Food = 💚</div>
+      </div>
+    </section>
+
+    <section class="group-stats">
+      <article>
+        <span>👥</span>
+        <div><strong id="memberStat">1</strong><small>Group members</small></div>
+      </article>
+      <article>
+        <span>🛍️</span>
+        <div><strong id="itemStat">0</strong><small>Shared items</small></div>
+      </article>
+      <article>
+        <span>₹</span>
+        <div><strong id="totalStat">0</strong><small>Estimated total</small></div>
+      </article>
+    </section>
+
+    <section class="group-workspace">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR HOSTEL COMMUNITY</span>
+        <h2>Let's shop as a team.</h2>
+        <p>Create a new group or join one using your friends' group code.</p>
+      </div>
+
+      <div class="group-action-grid">
+        <article class="action-card create-card" id="createGroup">
+          <div class="action-icon">✨</div>
+          <h3>Create a shopping group</h3>
+          <p>Start a fresh group and invite your hostel friends.</p>
+
+          <label for="creatorName">Your name</label>
+          <input id="creatorName" type="text" maxlength="35"
+            placeholder="Enter your name">
+
+          <label for="groupName">Group name</label>
+          <input id="groupName" type="text" maxlength="45"
+            placeholder="Example: Room 204 Shopping">
+
+          <button class="group-button primary-button" id="createGroupBtn">
+            Create My Group →
+          </button>
+        </article>
+
+        <article class="action-card join-card">
+          <div class="action-icon">🤝</div>
+          <h3>Join your friends</h3>
+          <p>Have a group code? Enter it to join the shopping group on this device.</p>
+
+          <label for="joinName">Your name</label>
+          <input id="joinName" type="text" maxlength="35"
+            placeholder="Enter your name">
+
+          <label for="joinCode">Group code</label>
+          <input id="joinCode" type="text" maxlength="8"
+            placeholder="Example: HHH123" autocomplete="off">
+
+          <button class="group-button secondary-button" id="joinGroupBtn">
+            Join Group →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="active-group-section">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR SHARED SHOPPING SPACE</span>
+        <h2>Group dashboard</h2>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="dashboard-top">
+          <div>
+            <span class="group-status"><i></i> DEMO GROUP SPACE</span>
+            <h3 id="activeGroupName">Your shopping group</h3>
+            <p id="activeGroupMessage">Create a group to start planning together.</p>
+          </div>
+
+          <div class="group-code-box">
+            <small>GROUP CODE</small>
+            <strong id="displayGroupCode">------</strong>
+            <button id="copyGroupCode" type="button">Copy code</button>
+          </div>
+        </div>
+
+        <div class="dashboard-divider"></div>
+
+        <div class="dashboard-columns">
+          <div class="member-column">
+            <div class="column-heading">
+              <h4>👥 Group members</h4>
+              <span id="memberCount">0 members</span>
+            </div>
+            <div id="memberList" class="member-list">
+              <p class="empty-message">Your group members will appear here.</p>
+            </div>
+          </div>
+
+          <div class="shopping-column">
+            <div class="column-heading">
+              <h4>🛒 Shared shopping list</h4>
+              <span id="listCount">0 items</span>
+            </div>
+
+            <form id="addItemForm" class="add-item-form">
+              <input id="itemName" type="text" maxlength="50"
+                placeholder="What do we need?" required>
+              <input id="itemPrice" type="number" min="1" max="100000"
+                placeholder="₹ Price" required>
+              <input id="itemQuantity" type="number" min="1" max="99"
+                value="1" required aria-label="Quantity">
+              <button type="submit" aria-label="Add item">+</button>
+            </form>
+
+            <p class="form-hint">Enter the estimated price per unit.</p>
+
+            <div id="shoppingList" class="shopping-list">
+              <div class="empty-message">
+                <span>🧺</span>
+                <p>Your shared list is waiting for its first item!</p>
+              </div>
+            </div>
+
+            <div class="group-total">
+              <div>
+                <small>ESTIMATED GROUP TOTAL</small>
+                <strong id="groupTotal">₹0</strong>
+              </div>
+              <span>💚</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-footer">
+          <p>💡 Everyone can contribute to a smarter shopping plan.</p>
+          <button id="clearGroupBtn" class="clear-button" type="button">
+            Clear this demo group
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="group-tips">
+      <span class="eyebrow">A SMARTER WAY TO SHOP</span>
+      <h2>Small contributions. Bigger savings.</h2>
+
+      <div class="tips-grid">
+        <article><span>📋</span><h3>Plan together</h3><p>Collect everyone's needs before shopping.</p></article>
+        <article><span>💰</span><h3>Know your budget</h3><p>See the estimated combined shopping cost.</p></article>
+        <article><span>🌱</span><h3>Reduce waste</h3><p>Plan quantities carefully and avoid unnecessary purchases.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="group-footer">
+    <h3>🌿 HOSTEL HEALTHY HUB</h3>
+    <p>Eat Healthy. Learn More. Grow Together.</p>
+    <small>© <span id="groupYear"></span> Hostel Healthy Hub</small>
+  </footer>
+
+  <div class="group-toast" id="groupToast" role="status" aria-live="polite"></div>
+
+  <script src="group-shopping.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Store | Hostel Healthy Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="products.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">🌿</span>
+      <span>HOSTEL HEALTHY HUB<small>Eat Well. Live Well.</small></span>
+    </a>
+
+    <button class="menu-toggle" id="storeMenuToggle" aria-label="Open menu">☰</button>
+
+    <nav class="nav-links" id="storeNav">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Store</a>
+      <a href="group-shopping.html">Group Shopping</a>
+      <a href="learn.html">Learn & Earn<a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+
+    <a href="cart.html" class="nav-profile">
+      🛒 Cart <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="store-hero">
+      <div>
+        <span class="section-kicker">THE STUDENT MARKETPLACE</span>
+        <h1>Good food for a <em>better you.</em></h1>
+        <p>Fresh fruits, everyday essentials and healthy choices, all in one hostel store.</p>
+        <div class="store-promise">
+          <span>🌱 Student managed</span>
+          <span>🧺 Group shopping</span>
+          <span>💚 Budget friendly</span>
+        </div>
+      </div>
+      <div class="store-hero-art" aria-hidden="true">🍎🥑🍌</div>
+    </section>
+
+    <section class="store-container">
+
+      <div class="store-heading">
+        <div>
+          <span class="section-kicker">EXPLORE OUR COLLECTION</span>
+          <h2>Shop your essentials</h2>
+          <p id="resultCount">Browse our products.</p>
+        </div>
+        <a href="cart.html" class="btn btn-primary">View Cart →</a>
+      </div>
+
+      <div class="store-tools">
+        <label class="search-box">
+          <span>🔍</span>
+          <input type="search" id="productSearch"
+            placeholder="Search fruits, snacks, groceries..."
+            aria-label="Search products">
+        </label>
+
+        <select id="sortProducts" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+
+      <div class="category-list" id="categoryList">
+        <button class="category-button active" data-category="All">🌟 All Products</button>
+        <button class="category-button" data-category="Fruits">🍎 Fruits</button>
+        <button class="category-button" data-category="Vegetables">🥦 Vegetables</button>
+        <button class="category-button" data-category="Dry Fruits">🥜 Dry Fruits</button>
+        <button class="category-button" data-category="Healthy Snacks">🍿 Healthy Snacks</button>
+        <button class="category-button" data-category="Groceries">🛒 Groceries</button>
+      </div>
+
+      <div class="product-grid store-product-grid" id="productGrid">
+        <!-- Products are created using products.js -->
+      </div>
+
+      <div class="empty-products" id="emptyProducts" hidden>
+        <span>🔎</span>
+        <h3>No products found</h3>
+        <p>Try another search or choose a different category.</p>
+        <button class="btn btn-primary" id="resetProducts">Show all products</button>
+      </div>
+
+    </section>
+
+    <section class="store-help">
+      <div>
+        <span class="section-kicker">CAN'T FIND WHAT YOU NEED?</span>
+        <h2>Let your hostel store know.</h2>
+        <p>Product requests will help student store teams understand what their hostel needs.</p>
+      </div>
+      <a href="index.html" class="btn btn-secondary">Back to Home</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span>🌿 HOSTEL HEALTHY HUB</span>
+      <p>Eat Healthy. Learn More. Grow Together.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Store</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <p class="copyright">© <span id="storeYear"></span> Hostel Healthy Hub. Made for students, with students.</p>
+  </footer>
+
+  <div class="toast" id="storeToast" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+</body>
+</html>

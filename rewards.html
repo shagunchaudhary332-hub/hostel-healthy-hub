@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b30">
+
+  <title>Rewards Centre | Hostel Healthy Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="rewards.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">🌿</span>
+      <span>
+        HOSTEL HEALTHY HUB
+        <small>Eat Well. Live Well.</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="products.html">Store</a>
+      <a href="group-shopping.html">Group Shopping</a>
+      <a href="learn.html">Learn & Earn</a>
+      <a href="rewards.html" class="active">Rewards</a>
+      <a href="profile.html">My Profile</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">✦ YOUR EFFORT DESERVES A REWARD</span>
+
+        <h1>
+          Small actions.<br>
+          <span>Big rewards.</span>
+        </h1>
+
+        <p>
+          Learn something new, shop together and support your hostel
+          community. Every meaningful contribution brings you closer
+          to exciting student rewards.
+        </p>
+
+        <a href="#rewardCatalog" class="primary-button">
+          Explore rewards <span>→</span>
+        </a>
+
+        <div class="hero-trust">
+          <span>🌱 Learn</span>
+          <span>🛍️ Contribute</span>
+          <span>🎁 Earn</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="reward-glow"></div>
+
+        <div class="gift-box">
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow">🎀</div>
+          <div class="gift-symbol">★</div>
+        </div>
+
+        <div class="floating-coin coin-one">✦</div>
+        <div class="floating-coin coin-two">₹</div>
+        <div class="floating-coin coin-three">★</div>
+        <div class="floating-leaf">🌿</div>
+      </div>
+    </section>
+
+    <!-- REWARD DASHBOARD -->
+    <section class="dashboard section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR REWARD DASHBOARD</span>
+          <h2>Your progress at a glance</h2>
+        </div>
+
+        <span class="live-label">
+          <span class="live-dot"></span>
+          Updated in this browser
+        </span>
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card points-card">
+          <div class="stat-icon">🪙</div>
+          <span>Total reward points</span>
+          <strong id="totalPoints">0</strong>
+          <small>Available to redeem</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">📚</div>
+          <span>Quizzes completed</span>
+          <strong id="quizCount">0</strong>
+          <small>Learning achievements</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">🤝</div>
+          <span>Community activities</span>
+          <strong id="communityCount">0</strong>
+          <small>Group shopping and contributions</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <span>Badges unlocked</span>
+          <strong id="badgeCount">0</strong>
+          <small>Your milestones</small>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LEVEL PROGRESS -->
+    <section class="level-section section-wrap">
+
+      <div class="level-card">
+        <div class="level-top">
+          <div>
+            <span class="eyebrow">YOUR JOURNEY</span>
+            <h2 id="levelName">🌱 Seedling</h2>
+            <p id="levelDescription">
+              Every great journey begins with one small step.
+            </p>
+          </div>
+
+          <div class="level-number" id="levelNumber">01</div>
+        </div>
+
+        <div class="progress-info">
+          <span>Level progress</span>
+          <strong id="levelProgressText">0 / 100 points</strong>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="levelProgressBar"></div>
+        </div>
+
+        <p class="next-level-text" id="nextLevelText">
+          Earn your first points to grow your level.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- WAYS TO EARN -->
+    <section class="earn-section section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MORE THAN SHOPPING</span>
+          <h2>Three ways to earn</h2>
+          <p>Grow your points by making hostel life better.</p>
+        </div>
+      </div>
+
+      <div class="earn-grid">
+
+        <article class="earn-card">
+          <div class="earn-icon">📚</div>
+          <h3>Learn & Earn</h3>
+          <p>
+            Complete course-based quizzes and improve your knowledge.
+          </p>
+          <span class="earn-points">10 points per correct answer</span>
+          <a href="learn.html">Start learning →</a>
+        </article>
+
+        <article class="earn-card">
+          <div class="earn-icon">🛍️</div>
+          <h3>Group Shopping</h3>
+          <p>
+            Participate in shared hostel shopping and community orders.
+          </p>
+          <span class="earn-points">Contribution-based rewards</span>
+          <a href="group-shopping.html">Shop together →</a>
+        </article>
+
+        <article class="earn-card">
+          <div class="earn-icon">🤝</div>
+          <h3>Community Helper</h3>
+          <p>
+            Help your student store team manage products and support others.
+          </p>
+          <span class="earn-points">Contribution-based rewards</span>
+          <a href="profile.html">View my profile →</a>
+        </article>
+
+      </div>
+
+      <div class="demo-notice">
+        <span>💡</span>
+        <p>
+          Quiz points are connected to your Learn & Earn page.
+          Shopping and community points are demonstration examples
+          until verified store activity is connected.
+        </p>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="badges-section section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CELEBRATE YOUR EFFORT</span>
+          <h2>Your achievement badges</h2>
+          <p>Unlock milestones as you participate.</p>
+        </div>
+      </div>
+
+      <div class="badges-grid" id="badgesGrid">
+
+        <article class="badge-card" data-badge="firstQuiz">
+          <div class="badge-visual">📖</div>
+          <h3>First Steps</h3>
+          <p>Complete your first quiz.</p>
+          <span class="badge-status">Locked</span>
+        </article>
+
+        <article class="badge-card" data-badge="quizMaster">
+          <div class="badge-visual">🧠</div>
+          <h3>Quiz Explorer</h3>
+          <p>Complete five quizzes.</p>
+          <span class="badge-status">Locked</span>
+        </article>
+
+        <article class="badge-card" data-badge="shopper">
+          <div class="badge-visual">🛍️</div>
+          <h3>Team Shopper</h3>
+          <p>Join your first group order.</p>
+          <span class="badge-status">Locked</span>
+        </article>
+
+        <article class="badge-card" data-badge="helper">
+          <div class="badge-visual">💚</div>
+          <h3>Community Hero</h3>
+          <p>Complete a community contribution.</p>
+          <span class="badge-status">Locked</span>
+        </article>
+
+        <article class="badge-card" data-badge="hundred">
+          <div class="badge-visual">💎</div>
+          <h3>Century Club</h3>
+          <p>Collect 100 reward points.</p>
+          <span class="badge-status">Locked</span>
+        </article>
+
+        <article class="badge-card" data-badge="perfect">
+          <div class="badge-visual">👑</div>
+          <h3>Perfect Scholar</h3>
+          <p>Score 100% in a quiz.</p>
+          <span class="badge-status">Locked</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REWARD CATALOG -->
+    <section class="catalog-section section-wrap" id="rewardCatalog">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR POINTS, YOUR CHOICE</span>
+          <h2>Redeem your rewards</h2>
+          <p>Choose a student discount and redeem your points.</p>
+        </div>
+      </div>
+
+      <div class="coupon-grid">
+
+        <article class="coupon-card">
+          <div class="coupon-top">
+            <span class="coupon-icon">🥝</span>
+            <span class="coupon-tag">FRESH PICKS</span>
+          </div>
+
+          <div class="coupon-value">₹10 OFF</div>
+          <h3>Fresh Food Discount</h3>
+          <p>Save on eligible fresh fruits and vegetables.</p>
+
+          <div class="coupon-bottom">
+            <span>100 points</span>
+            <button class="redeem-button"
+              data-reward="fresh"
+              data-cost="100">
+              Redeem
+            </button>
+          </div>
+        </article>
+
+        <article class="coupon-card featured-coupon">
+          <div class="coupon-top">
+            <span class="coupon-icon">🥣</span>
+            <span class="coupon-tag">STUDENT FAVOURITE</span>
+          </div>
+
+          <div class="coupon-value">₹25 OFF</div>
+          <h3>Healthy Essentials</h3>
+          <p>Save on selected healthy snacks and essentials.</p>
+
+          <div class="coupon-bottom">
+            <span>200 points</span>
+            <button class="redeem-button"
+              data-reward="essentials"
+              data-cost="200">
+              Redeem
+            </button>
+          </div>
+        </article>
+
+        <article class="coupon-card">
+          <div class="coupon-top">
+            <span class="coupon-icon">🛒</span>
+            <span class="coupon-tag">GROUP DEAL</span>
+          </div>
+
+          <div class="coupon-value">₹50 OFF</div>
+          <h3>Group Shopping Bonus</h3>
+          <p>Get a discount on an eligible shared order.</p>
+
+          <div class="coupon-bottom">
+            <span>350 points</span>
+            <button class="redeem-button"
+              data-reward="group"
+              data-cost="350">
+              Redeem
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="catalog-note">
+        Demo coupons are illustrative. In a real launch, store teams
+        will set validity dates, minimum order values, stock eligibility
+        and redemption limits.
+      </p>
+
+    </section>
+
+    <!-- MY COUPONS -->
+    <section class="my-coupons section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR REDEEMED BENEFITS</span>
+          <h2>My coupons</h2>
+          <p>Your redeemed coupons are stored in this browser.</p>
+        </div>
+      </div>
+
+      <div id="myCouponsList" class="my-coupons-list">
+        <div class="empty-state">
+          <span>🎁</span>
+          <h3>No coupons yet</h3>
+          <p>Earn points and redeem your first student discount!</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- COMMUNITY CONTRIBUTION DEMO -->
+    <section class="community-section section-wrap">
+
+      <div class="community-card">
+        <div>
+          <span class="eyebrow">MAKE YOUR HOSTEL BETTER</span>
+          <h2>Every helping hand matters.</h2>
+          <p>
+            Real community activities will be verified by your student
+            store team before points are awarded.
+          </p>
+          <a href="group-shopping.html" class="light-button">
+            Explore group shopping →
+          </a>
+        </div>
+
+        <div class="community-art">🌍🤝🌿</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">🌿 HOSTEL HEALTHY HUB</div>
+    <p>Eat Healthy. Learn More. Grow Together.</p>
+    <p>© <span id="footerYear"></span> Hostel Healthy Hub. Made for students.</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="rewards.js"></script>
+</body>
+</html>

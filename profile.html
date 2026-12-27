@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f31">
+  <title>My Profile | Hostel Healthy Hub</title>
+  <link rel="stylesheet" href="profile.css">
+  <script src="profile.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="index.html">
+    <span class="brand-icon">🌿</span>
+    <span>HOSTEL HEALTHY HUB<small>Eat Well. Live Well.</small></span>
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Store</a>
+    <a href="group-shopping.html">Group Shopping</a>
+    <a href="profile.html" class="active">My Profile</a>
+    <a href="learn.html">Learn & Earn</a>
+    <a href="rewards.html">Rewards</a>
+  </nav>
+</header>
+
+<main class="profile-container">
+
+  <section class="welcome">
+    <div>
+      <span class="eyebrow">YOUR STUDENT SPACE</span>
+      <h1>Your profile, <span>your progress.</span></h1>
+      <p>Keep your student details updated and discover your learning rewards.</p>
+    </div>
+    <div class="welcome-icon">🎓</div>
+  </section>
+
+  <section class="profile-layout">
+
+    <aside class="profile-card">
+      <div class="avatar" id="avatar">S</div>
+      <h2 id="displayName">Your Name</h2>
+      <p id="displayCourse">Your Course</p>
+      <span class="student-tag">HOSTEL STUDENT</span>
+
+      <div class="profile-divider"></div>
+
+      <div class="side-stat">
+        <span>🌱</span>
+        <div><strong id="profilePoints">0</strong><small>Learning points</small></div>
+      </div>
+      <div class="side-stat">
+        <span>🏅</span>
+        <div><strong id="profileQuizzes">0</strong><small>Quizzes completed</small></div>
+      </div>
+    </aside>
+
+    <section class="details-card">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STUDENT INFORMATION</span>
+          <h2>Personal details</h2>
+        </div>
+        <span class="edit-icon">✎</span>
+      </div>
+
+      <form id="profileForm">
+
+        <div class="form-grid">
+          <label>
+            Full name
+            <input id="studentName" type="text" placeholder="Enter your name" required minlength="2" maxlength="60">
+          </label>
+
+          <label>
+            Email address
+            <input id="studentEmail" type="email" placeholder="you@example.com" maxlength="100">
+          </label>
+
+          <label>
+            College / University
+            <input id="college" type="text" placeholder="Enter college name" maxlength="100">
+          </label>
+
+          <label>
+            Hostel name
+            <input id="hostel" type="text" placeholder="Enter hostel name" maxlength="80" required>
+          </label>
+
+          <label>
+            Course
+            <select id="course" required>
+              <option value="">Select your course</option>
+              <option>BCA</option>
+              <option>B.Tech</option>
+              <option>B.Sc</option>
+              <option>B.Com</option>
+              <option>BBA</option>
+              <option>BA</option>
+              <option>MCA</option>
+              <option>M.Tech</option>
+              <option>M.Sc</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Semester / Year
+            <select id="semester" required>
+              <option value="">Select semester / year</option>
+              <option>1st Semester</option>
+              <option>2nd Semester</option>
+              <option>3rd Semester</option>
+              <option>4th Semester</option>
+              <option>5th Semester</option>
+              <option>6th Semester</option>
+              <option>7th Semester</option>
+              <option>8th Semester</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </label>
+
+          <label>
+            Student ID (optional)
+            <input id="studentId" type="text" placeholder="Enter student ID" maxlength="40">
+          </label>
+
+          <label>
+            City
+            <input id="city" type="text" placeholder="Enter city" maxlength="60">
+          </label>
+        </div>
+
+        <button type="submit" class="save-button">Save My Profile ✓</button>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </section>
+
+  <section class="discount-card">
+    <div class="discount-icon">🎁</div>
+    <div class="discount-content">
+      <span class="eyebrow">LEARN & EARN</span>
+      <h2>Your student discount journey</h2>
+      <p>Complete course-based quizzes to collect points and unlock eligible store rewards.</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <small id="progressText">0 of 100 points collected</small>
+    </div>
+    <div class="discount-action">
+      <span class="discount-percent">🎯</span>
+      <a href="learn.html">Explore Quizzes →</a>
+    </div>
+  </section>
+
+  <section class="notice">
+    <span>🔒</span>
+    <p><strong>Privacy note:</strong> This beginner demo saves profile details in this browser only. It does not create a verified student account or prove discount eligibility. We will add secure login and verification with the backend later.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>🌿 HOSTEL HEALTHY HUB · Eat Healthy. Learn More. Grow Together.</p>
+  <small>© <span id="year"></span> Hostel Healthy Hub</small>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
