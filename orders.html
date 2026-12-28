@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | Hostel Healthy Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --green: #174d35;
+    --dark: #103725;
+    --gold: #c49335;
+    --muted: #718078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f8f2;
+    color: #183c2b;
+}
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #e7eee5;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #53645a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.nav-links a.active {
+    color: var(--green);
+}
+
+.hero {
+    padding: 55px 7%;
+    background:
+        radial-gradient(circle at 85% 20%, #e5f0d9, transparent 30%),
+        linear-gradient(120deg, #edf4e8, #faf8ed);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 55px);
+    margin: 12px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1050px, 88%);
+    margin: 40px auto 80px;
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.top-row h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.order-count {
+    background: #e9f2e5;
+    color: var(--green);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid #e7eee5;
+    border-radius: 19px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px #193d2610;
+    animation: appear .4s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 21px 24px;
+    background: #f5f8f1;
+    border-bottom: 1px solid #e7eee5;
+}
+
+.order-id {
+    font-weight: 800;
+    color: var(--green);
+}
+
+.order-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.status {
+    padding: 8px 13px;
+    height: fit-content;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #fff2d6;
+    color: #91651b;
+}
+
+.status.confirmed {
+    background: #e4f3e5;
+    color: #27643b;
+}
+
+.status.cancelled {
+    background: #fce9e7;
+    color: #ae493f;
+}
+
+.status.pending {
+    background: #fff2d6;
+    color: #91651b;
+}
+
+.order-body {
+    padding: 23px 24px;
+}
+
+.customer-info {
+    color: #66766b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.product-list {
+    background: #fafbf8;
+    border-radius: 13px;
+    padding: 15px;
+}
+
+.product-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.product-row:last-child {
+    border-bottom: none;
+}
+
+.product-row strong {
+    color: var(--green);
+}
+
+.order-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 18px 24px;
+    border-top: 1px solid #edf0eb;
+}
+
+.payment-info {
+    color: #68766d;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.details-btn {
+    background: #eaf2e6;
+    color: var(--green);
+}
+
+.cancel-btn {
+    background: #fceae7;
+    color: #b14e42;
+}
+
+.empty {
+    text-align: center;
+    background: white;
+    border-radius: 20px;
+    padding: 55px 20px;
+}
+
+.empty-icon {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.empty h2 {
+    font-family: 'Playfair Display', serif;
+    margin: 18px 0 10px;
+}
+
+.empty p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.shop-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    border-radius: 11px;
+    font-weight: 800;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #102d20a8;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: min(480px, 100%);
+    padding: 28px;
+    animation: appear .3s ease;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 18px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    color: #637269;
+    line-height: 1.9;
+}
+
+.close-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+footer {
+    background: var(--dark);
+    color: #dce9dc;
+    padding: 28px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a:not(.active) {
+        display: none;
+    }
+
+    .order-header,
+    .order-body,
+    .order-bottom {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        Hostel <span>Healthy</span> Hub
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="profile.html">Profile</a>
+        <a href="orders.html" class="active">My Orders</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">YOUR SHOPPING JOURNEY</div>
+    <h1>My Orders 📦</h1>
+    <p>Every order, every update, all in one place.</p>
+</section>
+
+<main class="container">
+
+    <div class="top-row">
+        <h2>Order History</h2>
+        <div class="order-count" id="orderCount">0 Orders</div>
+    </div>
+
+    <div id="ordersContainer"></div>
+
+</main>
+
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <h2>Order Details</h2>
+        <div id="modalDetails"></div>
+        <button class="close-btn" id="closeModal">Close</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 Hostel Healthy Hub · Eat Healthy. Learn More. Grow Together. 🌿
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ordersContainer = document.getElementById("ordersContainer");
+    const orderCount = document.getElementById("orderCount");
+    const modal = document.getElementById("detailsModal");
+    const modalDetails = document.getElementById("modalDetails");
+
+    function getOrders() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem("hhhOrders") || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+
+        } catch (error) {
+            console.error("Order history error:", error);
+            return [];
+        }
+    }
+
+    function saveOrders(orders) {
+        localStorage.setItem("hhhOrders", JSON.stringify(orders));
+        renderOrders();
+    }
+
+    function money(value) {
+        return "₹" + Number(value || 0).toFixed(2);
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatDate(value) {
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) {
+            return "Date unavailable";
+        }
+
+        return date.toLocaleString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function getStatus(order) {
+        if (order.status === "CANCELLED") {
+            return {
+                text: "Cancelled",
+                className: "cancelled"
+            };
+        }
+
+        if (order.status === "DEMO - NOT SENT TO STORE") {
+            return {
+                text: "Demo · Not Confirmed",
+                className: "pending"
+            };
+        }
+
+        if (order.status === "CONFIRMED") {
+            return {
+                text: "Confirmed",
+                className: "confirmed"
+            };
+        }
+
+        return {
+            text: escapeHTML(order.status || "Pending"),
+            className: "pending"
+        };
+    }
+
+    function renderOrders() {
+
+        const orders = getOrders().slice().reverse();
+
+        orderCount.textContent =
+            orders.length + (orders.length === 1 ? " Order" : " Orders");
+
+        if (orders.length === 0) {
+
+            ordersContainer.innerHTML = `
+                <div class="empty">
+                    <div class="empty-icon">📦</div>
+                    <h2>No Orders Yet!</h2>
+                    <p>Your shopping journey starts with your first order.</p>
+                    <a href="products.html" class="shop-btn">
+                        Start Shopping →
+                    </a>
+                </div>
+            `;
+
+            return;
+        }
+
+        ordersContainer.innerHTML = orders.map((order, index) => {
+
+            const status = getStatus(order);
+
+            const items = Array.isArray(order.items)
+                ? order.items
+                : [];
+
+            const itemHTML = items.map(item => `
+                <div class="product-row">
+                    <span>
+                        ${escapeHTML(item.name)} ×
+                        ${Math.max(0, Number(item.quantity) || 0)}
+                    </span>
+                    <strong>
+                        ${money(
+                            (Number(item.price) || 0) *
+                            (Number(item.quantity) || 0)
+                        )}
+                    </strong>
+                </div>
+            `).join("");
+
+            return `
+                <article class="order-card">
+
+                    <div class="order-header">
+
+                        <div>
+                            <div class="order-id">
+                                ${escapeHTML(order.id || "Order")}
+                            </div>
+
+                            <div class="order-date">
+                                ${formatDate(order.createdAt)}
+                            </div>
+                        </div>
+
+                        <span class="status ${status.className}">
+                            ${status.text}
+                        </span>
+
+                    </div>
+
+                    <div class="order-body">
+
+                        <div class="customer-info">
+                            👤 ${escapeHTML(order.studentName)}
+                            <br>
+                            🏠 ${escapeHTML(order.hostelName)}
+                            · Room ${escapeHTML(order.roomNumber)}
+                            <br>
+                            📱 ${escapeHTML(order.phoneNumber)}
+                        </div>
+
+                        <div class="product-list">
+                            ${itemHTML || "<p>No item details available.</p>"}
+                        </div>
+
+                    </div>
+
+                    <div class="order-bottom">
+
+                        <div class="payment-info">
+                            Payment: ${escapeHTML(order.paymentMethod)}
+                            <br>
+                            Payment status:
+                            ${escapeHTML(order.paymentStatus || "Not available")}
+                        </div>
+
+                        <div>
+                            <div class="total">
+                                ${money(order.total)}
+                            </div>
+
+                            <div class="action-buttons">
+                                <button
+                                    class="action-btn details-btn"
+                                    data-action="details"
+                                    data-index="${index}">
+                                    View Details
+                                </button>
+
+                                ${
+                                    order.status === "DEMO - NOT SENT TO STORE"
+                                    ? `
+                                    <button
+                                        class="action-btn cancel-btn"
+                                        data-action="cancel"
+                                        data-index="${index}">
+                                        Cancel Demo
+                                    </button>
+                                    `
+                                    : ""
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+            `;
+
+        }).join("");
+    }
+
+    ordersContainer.addEventListener("click", function (event) {
+
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.index);
+        const action = button.dataset.action;
+
+        const orders = getOrders().slice().reverse();
+
+        if (!Number.isInteger(index) || !orders[index]) return;
+
+        const order = orders[index];
+
+        if (action === "details") {
+
+            const items = Array.isArray(order.items)
+                ? order.items
+                : [];
+
+            modalDetails.innerHTML = `
+                <p>
+                    <strong>Order ID:</strong>
+                    ${escapeHTML(order.id)}
+                    <br>
+
+                    <strong>Date:</strong>
+                    ${formatDate(order.createdAt)}
+                    <br>
+
+                    <strong>Payment:</strong>
+                    ${escapeHTML(order.paymentMethod)}
+                    <br>
+
+                    <strong>Payment Status:</strong>
+                    ${escapeHTML(order.paymentStatus || "Not available")}
+                    <br>
+
+                    <strong>Delivery Instructions:</strong>
+                    ${escapeHTML(order.instructions || "None")}
+                    <br>
+
+                    <strong>Order Status:</strong>
+                    ${escapeHTML(order.status)}
+                    <br>
+
+                    <strong>Total:</strong>
+                    ${money(order.total)}
+                </p>
+
+                <br>
+                <strong>Items:</strong>
+
+                ${items.map(item => `
+                    <p>
+                        ${escapeHTML(item.name)} ×
+                        ${Number(item.quantity) || 0}
+                    </p>
+                `).join("")}
+            `;
+
+            modal.classList.add("show");
+        }
+
+        if (action === "cancel") {
+
+            const confirmed = confirm(
+                "Cancel this demo order?"
+            );
+
+            if (!confirmed) return;
+
+            const originalIndex =
+                getOrders().findIndex(item => item.id === order.id);
+
+            if (originalIndex === -1) return;
+
+            const updatedOrders = getOrders();
+
+            updatedOrders[originalIndex].status = "CANCELLED";
+            updatedOrders[originalIndex].paymentStatus = "Not applicable";
+
+            saveOrders(updatedOrders);
+        }
+
+    });
+
+    document.getElementById("closeModal")
+        .addEventListener("click", function () {
+            modal.classList.remove("show");
+        });
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+
+    renderOrders();
+
+});
+</script>
+
+</body>
+</html>

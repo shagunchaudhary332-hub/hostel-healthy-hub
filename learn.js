@@ -1,12 +1,10 @@
 
 /* ==========================================
    HOSTEL HEALTHY HUB
-   LEARN & EARN QUIZ SYSTEM
+   LEARN & EARN - QUIZ SYSTEM
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    // ---------- ELEMENTS ----------
     const setupPanel = document.getElementById("setupPanel");
     const quizPanel = document.getElementById("quizPanel");
     const startButton = document.getElementById("startQuiz");
@@ -16,19 +14,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const quizLabel = document.getElementById("quizLabel");
     const livePoints = document.getElementById("livePoints");
 
-    // Dashboard elements (if present)
-    const dashboardPoints = document.getElementById("totalPoints");
-    const dashboardCompleted = document.getElementById("quizzesCompleted");
-    const dashboardBest = document.getElementById("bestScore");
+    const QUESTIONS_PER_QUIZ = 5;
+    const POINTS_PER_QUESTION = 10;
 
-    if (!startButton || !setupPanel || !quizPanel) {
-        console.error("Quiz setup elements are missing. Check learn.html IDs.");
-        return;
-    }
+    let questions = [];
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+    let currentSubject = "Computer";
 
-    // ---------- QUESTION BANK ----------
+    // --------------------------------------
+    // QUESTION BANK
+    // --------------------------------------
+
     const questionBank = {
-
         Computer: [
             {
                 level: "Beginner",
@@ -39,14 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 level: "Beginner",
-                question: "Which of these is an example of an operating system?",
+                question: "Which of these is an operating system?",
                 options: ["Google Chrome", "Windows", "MS Word", "HTML"],
                 answer: "Windows",
-                explanation: "Windows is system software that manages computer hardware and applications."
+                explanation: "Windows is system software that manages hardware and applications."
             },
             {
                 level: "Intermediate",
-                question: "What happens to data stored in RAM when the computer is switched off?",
+                question: "What happens to data stored in RAM when power is switched off?",
                 options: [
                     "It is permanently saved",
                     "It is transferred to ROM",
@@ -61,26 +60,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 question: "Which number system does a computer primarily use?",
                 options: ["Decimal", "Binary", "Octal", "Roman"],
                 answer: "Binary",
-                explanation: "Computers represent information using binary digits: 0 and 1."
+                explanation: "Computers represent information using binary digits 0 and 1."
             },
             {
                 level: "Advanced",
                 question: "Which data structure follows the LIFO principle?",
                 options: ["Queue", "Stack", "Tree", "Graph"],
                 answer: "Stack",
-                explanation: "LIFO means Last In, First Out. A stack removes the most recently added item first."
+                explanation: "A stack follows Last In, First Out."
             },
             {
                 level: "Intermediate",
                 question: "What is the main purpose of a compiler?",
                 options: [
-                    "To browse websites",
-                    "To translate source code",
-                    "To store files",
-                    "To manage memory only"
+                    "Browse websites",
+                    "Translate source code",
+                    "Store files",
+                    "Manage memory only"
                 ],
-                answer: "To translate source code",
-                explanation: "A compiler translates source code into another form, commonly machine code or intermediate code."
+                answer: "Translate source code",
+                explanation: "A compiler translates source code into another form, such as machine code."
             },
             {
                 level: "Advanced",
@@ -88,32 +87,46 @@ document.addEventListener("DOMContentLoaded", () => {
                 options: [
                     "Linear search",
                     "Divide and conquer",
-                    "Brute force only",
-                    "Sequential access"
+                    "Sequential access",
+                    "Random selection"
                 ],
                 answer: "Divide and conquer",
-                explanation: "Divide and conquer breaks a problem into smaller parts, solves them and combines their results."
+                explanation: "Divide and conquer breaks a problem into smaller parts and combines their solutions."
             },
             {
                 level: "Intermediate",
                 question: "Which SQL command retrieves records from a database?",
                 options: ["INSERT", "DELETE", "SELECT", "UPDATE"],
                 answer: "SELECT",
-                explanation: "SELECT is used to retrieve data from database tables."
+                explanation: "SELECT retrieves information from database tables."
             },
             {
                 level: "Advanced",
                 question: "What is the time complexity of binary search on a sorted array?",
                 options: ["O(n)", "O(n²)", "O(log n)", "O(1) always"],
                 answer: "O(log n)",
-                explanation: "Binary search repeatedly halves the search space, giving logarithmic time complexity."
+                explanation: "Binary search repeatedly halves the search space."
             },
             {
                 level: "Intermediate",
                 question: "Which protocol is commonly used for secure web communication?",
                 options: ["HTTP", "HTTPS", "FTP", "SMTP"],
                 answer: "HTTPS",
-                explanation: "HTTPS uses encryption through TLS to protect communication between browsers and websites."
+                explanation: "HTTPS uses encryption to protect communication between browsers and websites."
+            },
+            {
+                level: "Advanced",
+                question: "Which normal form eliminates partial dependency in a relational database?",
+                options: ["1NF", "2NF", "3NF", "BCNF only"],
+                answer: "2NF",
+                explanation: "Second Normal Form removes partial dependencies on a composite candidate key."
+            },
+            {
+                level: "Intermediate",
+                question: "Which memory is generally faster than main memory?",
+                options: ["Optical disk", "Cache memory", "Hard disk", "DVD"],
+                answer: "Cache memory",
+                explanation: "Cache stores frequently used data close to the CPU for faster access."
             }
         ],
 
@@ -135,14 +148,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 question: "Which language is used to style a web page?",
                 options: ["HTML", "CSS", "SQL", "Java"],
                 answer: "CSS",
-                explanation: "CSS controls colours, spacing, layouts, fonts and visual appearance."
+                explanation: "CSS controls colours, spacing, layouts and visual appearance."
             },
             {
                 level: "Intermediate",
-                question: "Which HTML element is used to create a hyperlink?",
+                question: "Which HTML element creates a hyperlink?",
                 options: ["<link>", "<a>", "<href>", "<url>"],
                 answer: "<a>",
-                explanation: "The anchor element <a> creates clickable links."
+                explanation: "The anchor element creates clickable links."
             },
             {
                 level: "Intermediate",
@@ -158,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 level: "Advanced",
-                question: "What does responsive web design aim to achieve?",
+                question: "What does responsive web design achieve?",
                 options: [
                     "Only faster internet",
                     "Layouts that adapt to different screen sizes",
@@ -166,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Automatic password protection"
                 ],
                 answer: "Layouts that adapt to different screen sizes",
-                explanation: "Responsive design makes websites usable across phones, tablets and desktops."
+                explanation: "Responsive design makes websites usable on phones, tablets and desktops."
             },
             {
                 level: "Intermediate",
@@ -189,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 level: "Advanced",
-                question: "Which browser API can observe when an element enters the viewport?",
+                question: "Which browser API observes when an element enters the viewport?",
                 options: [
                     "LocalStorage",
                     "IntersectionObserver",
@@ -197,31 +210,44 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Fetch"
                 ],
                 answer: "IntersectionObserver",
-                explanation: "IntersectionObserver detects when elements intersect with a viewport or another element."
+                explanation: "IntersectionObserver detects when elements enter or leave a viewport."
+            },
+            {
+                level: "Intermediate",
+                question: "Which JavaScript keyword declares a block-scoped variable that can be reassigned?",
+                options: ["const", "let", "static", "final"],
+                answer: "let",
+                explanation: "let declares a block-scoped variable whose value can be reassigned."
+            },
+            {
+                level: "Advanced",
+                question: "What does an HTTP status code in the 404 range indicate?",
+                options: [
+                    "Successful request",
+                    "Server unavailable",
+                    "Client-side error",
+                    "Permanent redirect"
+                ],
+                answer: "Client-side error",
+                explanation: "The 4xx status code range represents client errors. 404 means the requested resource was not found."
             }
         ]
     };
 
-    // ---------- QUIZ SETTINGS ----------
-    const QUESTIONS_PER_QUIZ = 5;
-    const POINTS_PER_QUESTION = 10;
+    // --------------------------------------
+    // STORAGE FUNCTIONS
+    // --------------------------------------
 
-    let questions = [];
-    let currentQuestion = 0;
-    let score = 0;
-    let answered = false;
-
-    // ---------- STORAGE ----------
     function readNumber(key) {
         return Number(localStorage.getItem(key)) || 0;
     }
 
-    function getHistory(subject) {
+    function readHistory(subject) {
         try {
             return JSON.parse(
                 localStorage.getItem("hhhQuizHistory_" + subject)
             ) || [];
-        } catch {
+        } catch (error) {
             return [];
         }
     }
@@ -234,35 +260,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function updateDashboard() {
-        if (dashboardPoints) {
-            dashboardPoints.textContent = readNumber("hhhTotalPoints");
+        const totalPoints = document.getElementById("totalPoints");
+        const completed = document.getElementById("quizzesCompleted");
+        const bestScore = document.getElementById("bestScore");
+
+        if (totalPoints) {
+            totalPoints.textContent = readNumber("hhhTotalPoints");
         }
 
-        if (dashboardCompleted) {
-            dashboardCompleted.textContent = readNumber("hhhQuizCompleted");
+        if (completed) {
+            completed.textContent = readNumber("hhhQuizCompleted");
         }
 
-        if (dashboardBest) {
-            dashboardBest.textContent = readNumber("hhhBestScore") + "%";
+        if (bestScore) {
+            bestScore.textContent = readNumber("hhhBestScore") + "%";
         }
     }
 
-    updateDashboard();
-
-    // ---------- QUIZ DISPLAY ----------
-    function createQuizArea() {
-        let area = document.getElementById("quizContent");
-
-        if (!area) {
-            area = document.createElement("div");
-            area.id = "quizContent";
-            area.className = "quiz-content";
-
-            quizPanel.appendChild(area);
-        }
-
-        return area;
-    }
+    // --------------------------------------
+    // HELPERS
+    // --------------------------------------
 
     function shuffle(array) {
         const copy = [...array];
@@ -275,38 +292,67 @@ document.addEventListener("DOMContentLoaded", () => {
         return copy;
     }
 
-    // ---------- START QUIZ ----------
-    startButton.addEventListener("click", () => {
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
 
-        const subject = subjectSelect
+    function getQuizArea() {
+        let area = document.getElementById("quizContent");
+
+        if (!area) {
+            area = document.createElement("div");
+            area.id = "quizContent";
+            area.className = "quiz-content";
+            quizPanel.appendChild(area);
+        }
+
+        return area;
+    }
+
+    // --------------------------------------
+    // START QUIZ
+    // --------------------------------------
+
+    function startQuiz(event) {
+        if (event) event.preventDefault();
+
+        currentSubject = subjectSelect
             ? subjectSelect.value
             : "Computer";
 
-        const bank = questionBank[subject] || questionBank.Computer;
+        const bank = questionBank[currentSubject];
 
-        const history = getHistory(subject);
+        if (!bank || bank.length < QUESTIONS_PER_QUIZ) {
+            alert("Not enough questions available for this subject.");
+            return;
+        }
 
-        // Prefer questions not answered in previous quizzes.
+        let history = readHistory(currentSubject);
+
         let unusedQuestions = bank.filter(
-            question => !history.includes(question.question)
+            q => !history.includes(q.question)
         );
 
-        // Start a fresh cycle only after all questions have been used.
+        // Begin a new cycle only when fewer than five
+        // unused questions remain.
         if (unusedQuestions.length < QUESTIONS_PER_QUIZ) {
-            if (unusedQuestions.length === 0) {
-                unusedQuestions = [...bank];
-                saveHistory(subject, []);
-            } else {
-                // Do not repeat questions within this quiz.
-                unusedQuestions = [
-                    ...unusedQuestions,
-                    ...bank.filter(q => history.includes(q.question))
-                ];
-            }
+            history = [];
+            saveHistory(currentSubject, []);
+            unusedQuestions = [...bank];
         }
 
         questions = shuffle(unusedQuestions)
-            .slice(0, QUESTIONS_PER_QUIZ);
+            .slice(0, QUESTIONS_PER_QUIZ)
+            .map(q => ({
+                ...q,
+                options: shuffle(q.options)
+            }));
 
         currentQuestion = 0;
         score = 0;
@@ -316,17 +362,17 @@ document.addEventListener("DOMContentLoaded", () => {
         quizPanel.classList.remove("hidden");
 
         if (quizLabel) {
-            quizLabel.textContent = subject + " Challenge";
+            quizLabel.textContent = currentSubject + " Challenge";
         }
 
         showQuestion();
-    });
+    }
 
-    // ---------- SHOW QUESTION ----------
+    // --------------------------------------
+    // DISPLAY QUESTION
+    // --------------------------------------
+
     function showQuestion() {
-
-        const area = createQuizArea();
-
         if (currentQuestion >= questions.length) {
             finishQuiz();
             return;
@@ -335,6 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
         answered = false;
 
         const q = questions[currentQuestion];
+        const area = getQuizArea();
 
         if (questionNumber) {
             questionNumber.textContent =
@@ -347,8 +394,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         area.innerHTML = `
             <div class="question-card">
+
                 <div class="question-meta">
-                    <span class="difficulty">${q.level}</span>
+                    <span class="difficulty">${escapeHTML(q.level)}</span>
                     <span>${currentQuestion + 1} / ${questions.length}</span>
                 </div>
 
@@ -358,7 +406,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
 
-                <h2 class="question-text">${escapeHTML(q.question)}</h2>
+                <h2 class="question-text">
+                    ${escapeHTML(q.question)}
+                </h2>
 
                 <div class="answer-options">
                     ${q.options.map((option, index) => `
@@ -373,44 +423,51 @@ document.addEventListener("DOMContentLoaded", () => {
                     `).join("")}
                 </div>
 
-                <div id="answerFeedback" class="answer-feedback"
-                     aria-live="polite"></div>
+                <div id="answerFeedback"
+                     class="answer-feedback"
+                     aria-live="polite">
+                </div>
 
-                <button type="button" id="nextQuestion"
-                        class="primary-button" disabled>
+                <button type="button"
+                        id="nextQuestion"
+                        class="primary-button"
+                        disabled>
                     ${currentQuestion === questions.length - 1
                         ? "Finish Quiz →"
                         : "Next Question →"}
                 </button>
+
             </div>
         `;
 
-        area.querySelectorAll(".answer-option").forEach(button => {
-            button.addEventListener("click", () => {
-                checkAnswer(Number(button.dataset.answer));
-            });
-        });
-
-        document.getElementById("nextQuestion")
-            .addEventListener("click", () => {
-                currentQuestion++;
-                showQuestion();
-            });
+        console.log(
+            "Question displayed:",
+            currentQuestion + 1,
+            "of",
+            questions.length
+        );
     }
 
-    // ---------- CHECK ANSWER ----------
-    function checkAnswer(selectedIndex) {
+    // --------------------------------------
+    // ANSWER CHECKING
+    // --------------------------------------
 
+    function checkAnswer(selectedIndex) {
         if (answered) return;
+
+        const q = questions[currentQuestion];
+
+        if (!q || !q.options[selectedIndex]) return;
 
         answered = true;
 
-        const q = questions[currentQuestion];
-        const selected = q.options[selectedIndex];
-        const correct = selected === q.answer;
+        const selectedAnswer = q.options[selectedIndex];
+        const correct = selectedAnswer === q.answer;
 
-        const feedback = document.getElementById("answerFeedback");
-        const buttons = document.querySelectorAll(".answer-option");
+        const area = getQuizArea();
+        const buttons = area.querySelectorAll(".answer-option");
+        const feedback = area.querySelector("#answerFeedback");
+        const nextButton = area.querySelector("#nextQuestion");
 
         buttons.forEach((button, index) => {
             button.disabled = true;
@@ -433,7 +490,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         } else {
             feedback.innerHTML = `
-                <strong>Not quite! The correct answer is ${escapeHTML(q.answer)}.</strong>
+                <strong>Not quite! Correct answer: ${escapeHTML(q.answer)}</strong>
                 <p>${escapeHTML(q.explanation)}</p>
             `;
         }
@@ -442,17 +499,17 @@ document.addEventListener("DOMContentLoaded", () => {
             livePoints.textContent = score;
         }
 
-        document.getElementById("nextQuestion").disabled = false;
+        if (nextButton) {
+            nextButton.disabled = false;
+        }
     }
 
-    // ---------- FINISH QUIZ ----------
+    // --------------------------------------
+    // FINISH QUIZ
+    // --------------------------------------
+
     function finishQuiz() {
-
-        const subject = subjectSelect
-            ? subjectSelect.value
-            : "Computer";
-
-        const history = getHistory(subject);
+        const history = readHistory(currentSubject);
 
         questions.forEach(q => {
             if (!history.includes(q.question)) {
@@ -460,7 +517,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        saveHistory(subject, history);
+        saveHistory(currentSubject, history);
 
         const percentage = Math.round(
             (score / (QUESTIONS_PER_QUIZ * POINTS_PER_QUESTION)) * 100
@@ -476,54 +533,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
         updateDashboard();
 
-        const area = createQuizArea();
+        const area = getQuizArea();
 
         area.innerHTML = `
             <div class="result-card">
+
                 <div class="result-icon">🏆</div>
+
                 <h2>Quiz Completed!</h2>
+
                 <p>You have completed your learning challenge.</p>
 
-                <div class="result-score">${percentage}%</div>
+                <div class="result-score">
+                    ${score} / ${QUESTIONS_PER_QUIZ * POINTS_PER_QUESTION}
+                </div>
 
                 <div class="result-stats">
                     <div>
                         <strong>${score}</strong>
                         <span>Points earned</span>
                     </div>
+
                     <div>
-                        <strong>${QUESTIONS_PER_QUIZ}</strong>
-                        <span>Questions</span>
+                        <strong>${percentage}%</strong>
+                        <span>Your score</span>
                     </div>
                 </div>
 
                 <h3>${getMessage(percentage)}</h3>
 
-                <button type="button" id="playAgain"
+                <button type="button"
+                        id="playAgain"
                         class="primary-button">
                     Try Another Quiz ↻
                 </button>
 
-                <button type="button" id="backToLearn"
-                        class="secondary-button">
-                    Back to Learn & Earn
-                </button>
+                <a href="profile.html" class="secondary-button">
+                    View My Profile →
+                </a>
+
             </div>
         `;
-
-        document.getElementById("playAgain")
-            .addEventListener("click", () => {
-                setupPanel.classList.remove("hidden");
-                quizPanel.classList.add("hidden");
-            });
-
-        document.getElementById("backToLearn")
-            .addEventListener("click", () => {
-                window.location.href = "rewards.html";
-            });
     }
 
-    // ---------- HELPER FUNCTIONS ----------
     function getMessage(percentage) {
         if (percentage === 100) return "Outstanding! Perfect score!";
         if (percentage >= 80) return "Excellent work! Keep growing!";
@@ -531,14 +583,50 @@ document.addEventListener("DOMContentLoaded", () => {
         return "Every attempt makes you better. Try again!";
     }
 
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]);
+    // --------------------------------------
+    // IMPORTANT: EVENT DELEGATION
+    // This handles dynamically created buttons.
+    // --------------------------------------
+
+    quizPanel.addEventListener("click", event => {
+        const answerButton = event.target.closest(".answer-option");
+
+        if (answerButton && quizPanel.contains(answerButton)) {
+            checkAnswer(Number(answerButton.dataset.answer));
+            return;
+        }
+
+        const nextButton = event.target.closest("#nextQuestion");
+
+        if (nextButton && quizPanel.contains(nextButton)) {
+            if (!answered) return;
+
+            console.log("Next Question clicked");
+
+            currentQuestion++;
+            showQuestion();
+            return;
+        }
+
+        const retryButton = event.target.closest("#playAgain");
+
+        if (retryButton && quizPanel.contains(retryButton)) {
+            quizPanel.classList.add("hidden");
+            setupPanel.classList.remove("hidden");
+            return;
+        }
+    });
+
+    // --------------------------------------
+    // START BUTTON
+    // --------------------------------------
+
+    if (startButton && setupPanel && quizPanel) {
+        startButton.addEventListener("click", startQuiz);
+    } else {
+        console.error("Missing quiz elements. Check learn.html IDs.");
     }
+
+    updateDashboard();
 
 });

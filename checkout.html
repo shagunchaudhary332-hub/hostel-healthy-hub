@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Hostel Healthy Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --green: #174d35;
+    --dark: #103725;
+    --gold: #c49335;
+    --light: #f5f8ef;
+    --muted: #718078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f8f2;
+    color: #183c2b;
+}
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #e7eee5;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.back-link {
+    color: var(--green);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.hero {
+    padding: 48px 7%;
+    background: linear-gradient(120deg, #edf4e8, #faf8ed);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 50px);
+    margin: 12px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1100px, 88%);
+    margin: 40px auto 75px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e8eee5;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 12px 35px #193d2610;
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input, .field textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe8dc;
+    border-radius: 10px;
+    outline: none;
+    font: inherit;
+    background: #fcfdfb;
+}
+
+.field input:focus, .field textarea:focus {
+    border-color: #43855c;
+    box-shadow: 0 0 0 3px #43855c15;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.payment-option {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border: 1px solid #e2e9df;
+    border-radius: 14px;
+    padding: 17px;
+    margin-bottom: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.payment-option:hover {
+    border-color: #7ca486;
+    background: #f8fbf5;
+}
+
+.payment-option:has(input:checked) {
+    border: 2px solid var(--green);
+    background: #f1f7ec;
+}
+
+.payment-option input {
+    accent-color: var(--green);
+    margin-top: 5px;
+    width: 17px;
+    height: 17px;
+}
+
+.payment-icon {
+    font-size: 26px;
+}
+
+.payment-title {
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.payment-description {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.notice {
+    background: #fff8e8;
+    border: 1px solid #f1dfb9;
+    color: #85652c;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 0;
+    color: #68766d;
+    font-size: 14px;
+}
+
+.order-line strong {
+    color: #203e2d;
+}
+
+.total-line {
+    border-top: 1px dashed #dce4d9;
+    padding-top: 20px;
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.place-order {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #174d35, #28734c);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 9px 20px #174d3530;
+    transition: .25s;
+}
+
+.place-order:hover {
+    transform: translateY(-3px);
+}
+
+.place-order:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.small-note {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+.empty {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.empty a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: var(--green);
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.success {
+    display: none;
+    background: white;
+    border-radius: 22px;
+    padding: 40px 25px;
+    text-align: center;
+    max-width: 650px;
+    margin: 30px auto;
+    box-shadow: 0 15px 40px #193d2610;
+    animation: appear .4s ease;
+}
+
+.success-icon {
+    font-size: 65px;
+}
+
+.success h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.success p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.success a {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    background: var(--dark);
+    color: #dce9dc;
+    padding: 28px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 760px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        Hostel <span>Healthy</span> Hub
+    </a>
+    <a href="cart.html" class="back-link">← Back to Cart</a>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">ALMOST THERE!</div>
+    <h1>Secure Your Order 🌿</h1>
+    <p>Just a few details before your healthy shopping reaches you.</p>
+</section>
+
+<main class="container">
+
+    <div id="emptyMessage" class="empty" style="display:none">
+        <h2>Your cart is empty!</h2>
+        <p>Add some products before checkout.</p>
+        <a href="products.html">Explore Products</a>
+    </div>
+
+    <div id="checkoutContent" class="checkout-layout">
+
+        <section>
+
+            <div class="panel">
+                <h2>👤 Student Details</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="field">
+                        <label for="studentName">Full Name</label>
+                        <input id="studentName" type="text"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="hostelName">Hostel / College Name</label>
+                        <input id="hostelName" type="text"
+                            placeholder="Enter your hostel or college" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="roomNumber">Room Number</label>
+                        <input id="roomNumber" type="text"
+                            placeholder="Example: Room 204" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="phoneNumber">Contact Number</label>
+                        <input id="phoneNumber" type="tel"
+                            inputmode="numeric"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            placeholder="10-digit mobile number"
+                            required>
+                    </div>
+
+                    <div class="field">
+                        <label for="instructions">Delivery Instructions (Optional)</label>
+                        <textarea id="instructions"
+                            placeholder="Any special delivery instructions?"></textarea>
+                    </div>
+
+                    <h2 style="margin-top:28px">💳 Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="Cash on Delivery" checked>
+
+                        <span class="payment-icon">💵</span>
+
+                        <span>
+                            <div class="payment-title">Cash on Delivery</div>
+                            <div class="payment-description">
+                                Pay when you receive your order.
+                            </div>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="Pay Later">
+
+                        <span class="payment-icon">🕒</span>
+
+                        <span>
+                            <div class="payment-title">Pay Later</div>
+                            <div class="payment-description">
+                                Request deferred payment, subject to store approval,
+                                available limits and payment rules.
+                            </div>
+                        </span>
+                    </label>
+
+                    <div class="notice">
+                        ⚠️ Pay Later is a request, not automatic credit.
+                        The store team must approve it before the order can be
+                        treated as eligible for deferred payment.
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+        <aside>
+            <div class="panel">
+
+                <h2>🛍️ Order Summary</h2>
+
+                <div id="orderItems"></div>
+
+                <div class="order-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0.00</strong>
+                </div>
+
+                <div class="order-line">
+                    <span>Delivery</span>
+                    <strong id="delivery">₹0.00</strong>
+                </div>
+
+                <div class="order-line">
+                    <span>Discount</span>
+                    <strong>₹0.00</strong>
+                </div>
+
+                <div class="order-line total-line">
+                    <span>Total Amount</span>
+                    <span id="grandTotal">₹0.00</span>
+                </div>
+
+                <button class="place-order" type="submit"
+                    form="checkoutForm" id="placeOrder">
+                    Confirm Demo Order →
+                </button>
+
+                <p class="small-note">
+                    🔒 This is a frontend demo. No real payment will be collected
+                    and no order will be sent to a store.
+                </p>
+
+            </div>
+        </aside>
+
+    </div>
+
+    <div class="success" id="successMessage">
+        <div class="success-icon">🎉</div>
+        <h2>Demo Order Saved!</h2>
+        <p id="successDetails"></p>
+        <p style="margin-top:12px">
+            Your demo order is saved in this browser only.
+            It has not been sent to a store or confirmed for delivery.
+        </p>
+        <a href="index.html">Back to Home</a>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Hostel Healthy Hub · Eat Healthy. Learn More. Grow Together. 🌿
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const checkoutContent = document.getElementById("checkoutContent");
+    const emptyMessage = document.getElementById("emptyMessage");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const successMessage = document.getElementById("successMessage");
+
+    const products = {
+        "Fresh Apples": { price: 80 },
+        "Rolled Oats": { price: 65 },
+        "Almonds": { price: 120 },
+        "Bananas": { price: 40 }
+    };
+
+    function getCart() {
+        try {
+            const cart = JSON.parse(
+                localStorage.getItem("hhhCart") || "[]"
+            );
+
+            if (!Array.isArray(cart)) return [];
+
+            return cart.filter(item =>
+                item &&
+                typeof item.name === "string" &&
+                Number(item.quantity) > 0
+            );
+
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function money(value) {
+        return "₹" + Number(value).toFixed(2);
+    }
+
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        checkoutContent.style.display = "none";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    let subtotal = 0;
+    let itemHTML = "";
+
+    cart.forEach(function (item) {
+
+        const product = products[item.name];
+
+        if (!product) {
+            throw new Error(
+                "Price not configured for product: " + item.name
+            );
+        }
+
+        const quantity = Math.floor(Number(item.quantity));
+        const itemTotal = product.price * quantity;
+
+        subtotal += itemTotal;
+
+        itemHTML += `
+            <div class="order-line">
+                <span>${escapeHTML(item.name)} × ${quantity}</span>
+                <strong>${money(itemTotal)}</strong>
+            </div>
+        `;
+    });
+
+    const delivery = subtotal >= 299 ? 0 : 20;
+    const total = subtotal + delivery;
+
+    document.getElementById("orderItems").innerHTML = itemHTML;
+    document.getElementById("subtotal").textContent = money(subtotal);
+    document.getElementById("delivery").textContent =
+        delivery === 0 ? "FREE" : money(delivery);
+    document.getElementById("grandTotal").textContent = money(total);
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    checkoutForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!checkoutForm.reportValidity()) return;
+
+        const currentCart = getCart();
+
+        if (currentCart.length === 0) {
+            alert("Your cart is empty.");
+            window.location.href = "cart.html";
+            return;
+        }
+
+        const paymentMethod = document.querySelector(
+            'input[name="payment"]:checked'
+        ).value;
+
+        const order = {
+            id: "HHH-" + Date.now(),
+            studentName: document.getElementById("studentName").value.trim(),
+            hostelName: document.getElementById("hostelName").value.trim(),
+            roomNumber: document.getElementById("roomNumber").value.trim(),
+            phoneNumber: document.getElementById("phoneNumber").value.trim(),
+            instructions: document.getElementById("instructions").value.trim(),
+            paymentMethod: paymentMethod,
+            items: currentCart,
+            subtotal: subtotal,
+            delivery: delivery,
+            total: total,
+            status: "DEMO - NOT SENT TO STORE",
+            paymentStatus: paymentMethod === "Pay Later"
+                ? "Awaiting store approval"
+                : "Pay on delivery",
+            createdAt: new Date().toISOString()
+        };
+
+        // Save demo order in browser storage
+        try {
+            const previousOrders = JSON.parse(
+                localStorage.getItem("hhhOrders") || "[]"
+            );
+
+            if (!Array.isArray(previousOrders)) {
+                throw new Error("Invalid order history");
+            }
+
+            previousOrders.push(order);
+
+            localStorage.setItem(
+                "hhhOrders",
+                JSON.stringify(previousOrders)
+            );
+
+            // Clear cart only after successful save
+            localStorage.removeItem("hhhCart");
+
+        } catch (error) {
+            alert("Could not save your demo order. Please try again.");
+            console.error(error);
+            return;
+        }
+
+        checkoutContent.style.display = "none";
+        emptyMessage.style.display = "none";
+        successMessage.style.display = "block";
+
+        document.getElementById("successDetails").textContent =
+            "Demo Order ID: " + order.id +
+            " | Total: " + money(total) +
+            " | Payment: " + paymentMethod;
+    });
+
+});
+</script>
+
+</body>
+</html>

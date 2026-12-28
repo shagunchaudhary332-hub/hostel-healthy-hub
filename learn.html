@@ -2,168 +2,1374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173f31">
-  <title>Learn & Earn | Hostel Healthy Hub</title>
-  <link rel="stylesheet" href="learn.css">
-  <script src="learn.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learn & Earn | Hostel Healthy Hub</title>
+
+    <meta name="description" content="Learn new skills, challenge yourself and earn rewards with Hostel Healthy Hub.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174b38;
+            --green-dark: #103629;
+            --green-light: #dcebdc;
+            --mint: #a8c98b;
+            --cream: #fff9ed;
+            --gold: #e8ad49;
+            --orange: #ed985c;
+            --text: #21372c;
+            --muted: #7b887e;
+            --white: #ffffff;
+            --shadow: 0 20px 55px rgba(23,75,56,.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        button, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            min-height: 78px;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,249,237,.92);
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(23,75,56,.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 800;
+            color: var(--green);
+            font-size: 18px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 15px;
+            background: var(--green);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            box-shadow: 0 7px 18px rgba(23,75,56,.2);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #617066;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: var(--green);
+        }
+
+        .profile-link {
+            padding: 11px 18px;
+            border-radius: 30px;
+            background: var(--green);
+            color: white !important;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(168,201,139,.25), transparent 32%),
+                linear-gradient(120deg,#fff9ed,#f0f5e9);
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(23,75,56,.09);
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 500px;
+            height: 500px;
+            top: -260px;
+            right: -100px;
+        }
+
+        .hero::after {
+            width: 350px;
+            height: 350px;
+            bottom: -240px;
+            left: -80px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: #e4efdf;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px,5.5vw,72px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            color: var(--green-dark);
+            max-width: 620px;
+        }
+
+        .hero h1 span {
+            color: #83a967;
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 510px;
+            line-height: 1.8;
+            color: #718077;
+            font-size: 15px;
+            margin: 22px 0 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button,
+        .secondary-button {
+            border: none;
+            padding: 15px 23px;
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .primary-button {
+            color: white;
+            background: var(--green);
+            box-shadow: 0 9px 22px rgba(23,75,56,.2);
+        }
+
+        .primary-button:hover:not(:disabled) {
+            transform: translateY(-4px);
+            background: #24684d;
+            box-shadow: 0 14px 28px rgba(23,75,56,.25);
+        }
+
+        .secondary-button {
+            background: white;
+            color: var(--green);
+            border: 1px solid #dce8da;
+        }
+
+        .secondary-button:hover {
+            transform: translateY(-3px);
+            background: var(--green-light);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* 3D LEARNING SCENE */
+
+        .hero-art {
+            min-height: 410px;
+            display: grid;
+            place-items: center;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .scene {
+            width: min(100%,420px);
+            height: 390px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: sceneFloat 6s ease-in-out infinite;
+        }
+
+        .scene-glow {
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            background: radial-gradient(circle,#d9eacb,rgba(217,234,203,0));
+            top: 30px;
+            left: 50px;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(36,92,67,.19);
+            border-radius: 50%;
+            top: 70px;
+            left: 32px;
+            width: 350px;
+            height: 250px;
+            transform: rotateX(65deg) rotateZ(-20deg);
+        }
+
+        .orbit.two {
+            transform: rotateX(65deg) rotateZ(45deg);
+            border-color: rgba(232,173,73,.35);
+        }
+
+        .book {
+            position: absolute;
+            top: 105px;
+            left: 100px;
+            width: 220px;
+            height: 160px;
+            transform: rotateX(15deg) rotateY(-18deg) rotateZ(-8deg);
+            transform-style: preserve-3d;
+            filter: drop-shadow(15px 25px 15px rgba(30,65,45,.2));
+            animation: bookFloat 5s ease-in-out infinite;
+        }
+
+        .book-cover {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,#245d43,#103629);
+            border-radius: 8px 17px 17px 8px;
+            border: 3px solid #c49a52;
+            transform: translateZ(7px);
+            display: grid;
+            place-items: center;
+            color: #fff1c9;
+            text-align: center;
+            padding: 20px;
+            box-shadow: inset 0 0 0 5px rgba(255,255,255,.06);
+        }
+
+        .book-cover strong {
+            font-family: 'Playfair Display',serif;
+            font-size: 25px;
+            line-height: 1.2;
+        }
+
+        .book-cover span {
+            font-size: 29px;
+            margin-bottom: 5px;
+        }
+
+        .book-pages {
+            position: absolute;
+            background: repeating-linear-gradient(to bottom,#fff9e9 0 5px,#eadfc7 6px 7px);
+            height: 155px;
+            width: 15px;
+            right: -12px;
+            top: 7px;
+            transform: rotateY(90deg);
+            transform-origin: left;
+        }
+
+        .floating-icon {
+            position: absolute;
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 22px;
+            background: white;
+            box-shadow: var(--shadow);
+            font-size: 31px;
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        .icon-cap {
+            top: 36px;
+            right: 33px;
+            transform: rotate(12deg);
+        }
+
+        .icon-bulb {
+            left: 20px;
+            top: 160px;
+            animation-delay: -1s;
+        }
+
+        .icon-star {
+            right: 10px;
+            bottom: 65px;
+            animation-delay: -2s;
+        }
+
+        .floating-points {
+            position: absolute;
+            bottom: 20px;
+            left: 55px;
+            background: white;
+            padding: 13px 18px;
+            border-radius: 14px;
+            color: var(--green);
+            font-weight: 800;
+            box-shadow: var(--shadow);
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes sceneFloat {
+            0%,100% { transform: translateY(0) rotateY(-3deg); }
+            50% { transform: translateY(-12px) rotateY(3deg); }
+        }
+
+        @keyframes bookFloat {
+            0%,100% { transform: rotateX(15deg) rotateY(-18deg) rotateZ(-8deg) translateY(0); }
+            50% { transform: rotateX(19deg) rotateY(-10deg) rotateZ(-4deg) translateY(-10px); }
+        }
+
+        @keyframes iconFloat {
+            0%,100% { translate: 0 0; }
+            50% { translate: 0 -13px; }
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            padding: 35px 8%;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            padding: 23px;
+            background: white;
+            border: 1px solid #edf0e8;
+            border-radius: 19px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            box-shadow: 0 8px 25px rgba(23,75,56,.045);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+            border-radius: 17px;
+            background: #edf4e8;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: #fff2dc;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: #f9e8e2;
+        }
+
+        .stat-card strong {
+            font-size: 25px;
+            color: var(--green);
+            display: block;
+        }
+
+        .stat-card small {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 55px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .section-heading span {
+            color: #86a96d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(30px,4vw,43px);
+            color: var(--green-dark);
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* COURSE CARDS */
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            padding: 27px;
+            background: white;
+            border: 1px solid #edf0e8;
+            border-radius: 21px;
+            transition: .35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: var(--shadow);
+        }
+
+        .course-card::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            right: -50px;
+            top: -55px;
+            background: #e9f2e2;
+        }
+
+        .course-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 17px;
+            font-size: 27px;
+            background: #edf4e8;
+            margin-bottom: 20px;
+        }
+
+        .course-card:nth-child(2) .course-icon {
+            background: #fff1dd;
+        }
+
+        .course-card:nth-child(3) .course-icon {
+            background: #e9eaf8;
+        }
+
+        .course-card h3 {
+            color: var(--green);
+            margin-bottom: 9px;
+        }
+
+        .course-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .course-tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 7px 11px;
+            background: #f2f5ef;
+            color: var(--green);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* QUIZ SETUP */
+
+        .quiz-section {
+            background: linear-gradient(135deg,#174b38,#103629);
+            padding: 75px 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-section::before {
+            content: "✦";
+            position: absolute;
+            font-size: 240px;
+            color: rgba(255,255,255,.035);
+            right: 5%;
+            top: -30px;
+        }
+
+        .quiz-container {
+            max-width: 850px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quiz-heading {
+            text-align: center;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .quiz-heading span {
+            color: #c6dfa9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .quiz-heading h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(30px,4vw,43px);
+            margin: 12px 0;
+        }
+
+        .quiz-heading p {
+            color: #c3d3c7;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .setup-panel,
+        .quiz-panel {
+            background: #fffdf7;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 70px rgba(0,0,0,.2);
+            animation: panelIn .6s ease both;
+        }
+
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(20px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .setup-panel h3 {
+            font-family: 'Playfair Display',serif;
+            font-size: 27px;
+            color: var(--green);
+            margin-bottom: 9px;
+        }
+
+        .setup-panel > p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--green);
+            margin-bottom: 9px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce6d8;
+            border-radius: 12px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(23,75,56,.09);
+        }
+
+        .quiz-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .quiz-info span {
+            background: #edf4e8;
+            color: var(--green);
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        #startQuiz {
+            width: 100%;
+        }
+
+        /* LIVE QUIZ */
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        #quizLabel {
+            color: #88a56d;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        #questionNumber {
+            font-size: 21px;
+            color: var(--green);
+            margin-top: 5px;
+        }
+
+        .points-pill {
+            background: #fff0d4;
+            color: #92601c;
+            border-radius: 25px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .question-card {
+            animation: questionIn .45s ease both;
+        }
+
+        @keyframes questionIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .difficulty {
+            color: #8b6b2d;
+            background: #fff0d3;
+            border-radius: 20px;
+            padding: 6px 11px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 20px;
+            background: #e8eee5;
+            overflow: hidden;
+            margin-bottom: 27px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#7fae69,#e8bd65);
+            border-radius: 20px;
+            transition: width .5s ease;
+        }
+
+        .question-text {
+            font-size: clamp(20px,3vw,27px);
+            line-height: 1.45;
+            color: var(--green-dark);
+            margin-bottom: 24px;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .answer-option {
+            width: 100%;
+            min-height: 66px;
+            border: 1px solid #e1e9dd;
+            background: white;
+            border-radius: 14px;
+            padding: 13px;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 12px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .answer-option:hover:not(:disabled) {
+            border-color: var(--green);
+            background: #f0f6ec;
+            transform: translateY(-3px);
+        }
+
+        .option-letter {
+            flex-shrink: 0;
+            width: 33px;
+            height: 33px;
+            display: grid;
+            place-items: center;
+            background: #edf4e8;
+            color: var(--green);
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        .answer-option.correct {
+            border: 2px solid #55a56d;
+            background: #e7f6e9;
+            color: #246b3c;
+        }
+
+        .answer-option.incorrect {
+            border: 2px solid #d97969;
+            background: #fff0ed;
+            color: #a33d31;
+        }
+
+        .answer-feedback {
+            min-height: 20px;
+            margin: 20px 0;
+            line-height: 1.7;
+            font-size: 13px;
+            color: var(--green);
+        }
+
+        .answer-feedback p {
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        #nextQuestion {
+            width: 100%;
+        }
+
+        /* RESULT */
+
+        .result-card {
+            text-align: center;
+            padding: 12px 0;
+            animation: panelIn .6s ease both;
+        }
+
+        .result-icon {
+            font-size: 58px;
+            margin-bottom: 12px;
+            animation: trophy 1.5s ease-in-out infinite;
+        }
+
+        @keyframes trophy {
+            0%,100% { transform: rotate(-8deg) scale(1); }
+            50% { transform: rotate(8deg) scale(1.1); }
+        }
+
+        .result-card h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: 32px;
+            color: var(--green);
+        }
+
+        .result-card > p {
+            color: var(--muted);
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        .result-score {
+            font-size: 47px;
+            font-weight: 800;
+            color: var(--green);
+            margin: 15px;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .result-stats div {
+            min-width: 130px;
+            padding: 16px;
+            border-radius: 15px;
+            background: #edf4e8;
+        }
+
+        .result-stats strong,
+        .result-stats span {
+            display: block;
+        }
+
+        .result-stats strong {
+            font-size: 23px;
+            color: var(--green);
+        }
+
+        .result-stats span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .result-card h3 {
+            color: #8d6c2e;
+            margin: 20px 0;
+        }
+
+        .result-card .secondary-button {
+            margin-top: 10px;
+        }
+
+        /* LEARNING NOTE */
+
+        .learning-note {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #edf4e8;
+            padding: 20px;
+            border-radius: 17px;
+            margin-top: 30px;
+            color: var(--green);
+        }
+
+        .learning-note > span {
+            font-size: 31px;
+        }
+
+        .learning-note p {
+            color: #708074;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0f3025;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        footer small {
+            color: #b5c9ba;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--green);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 12px;
+            z-index: 200;
+            display: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 60px;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-art {
+                min-height: 360px;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+        }
+
+        @media(max-width:600px) {
+            .navbar {
+                padding: 13px 5%;
+            }
+
+            .brand {
+                font-size: 14px;
+            }
+
+            .nav-links {
+                gap: 11px;
+                font-size: 11px;
+            }
+
+            .nav-links a:not(.active):not(.profile-link) {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 6% 25px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-art {
+                transform: scale(.86);
+                margin: -20px 0;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+                padding: 25px 6%;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-section {
+                padding: 55px 5%;
+            }
+
+            .setup-panel,
+            .quiz-panel {
+                padding: 23px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-options {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .result-stats {
+                gap: 8px;
+            }
+
+            .result-stats div {
+                min-width: 0;
+                flex: 1;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header class="navbar">
-  <a href="index.html" class="brand">
-    <span class="brand-icon">🌿</span>
-    <span>HOSTEL HEALTHY HUB<small>Eat Well. Live Well.</small></span>
-  </a>
+    <!-- NAVIGATION -->
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="products.html">Store</a>
-    <a href="group-shopping.html">Group Shopping</a>
-    <a href="profile.html">My Profile</a>
-  </nav>
-</header>
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">🌿</span>
+            HOSTEL HEALTHY HUB
+        </a>
 
-<main class="container">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Store</a>
+            <a href="group-shopping.html">Group Shopping</a>
+            <a href="learn.html" class="active">Learn & Earn</a>
+            <a href="rewards.html">Rewards</a>
+            <a href="profile.html" class="profile-link">My Profile</a>
+        </div>
+    </nav>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">YOUR KNOWLEDGE HAS VALUE</span>
-      <h1>Learn something.<br><span>Earn something.</span></h1>
-      <p>Challenge yourself with course-based quizzes, collect points and grow with your hostel community.</p>
-      <div class="hero-tags">
-        <span>🎓 Course-based</span>
-        <span>⭐ Earn points</span>
-        <span>🌱 Learn daily</span>
-      </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="book">📚</div>
-      <span class="float-icon icon-one">✨</span>
-      <span class="float-icon icon-two">🏆</span>
-      <span class="float-icon icon-three">💡</span>
-    </div>
-  </section>
+    <!-- HERO -->
 
-  <section class="stats">
-    <article class="stat-card">
-      <span>⭐</span>
-      <div><strong id="totalPoints">0</strong><small>Total points</small></div>
-    </article>
-    <article class="stat-card">
-      <span>🧠</span>
-      <div><strong id="totalQuizzes">0</strong><small>Quizzes completed</small></div>
-    </article>
-    <article class="stat-card">
-      <span>🎯</span>
-      <div><strong id="bestScore">0%</strong><small>Best score</small></div>
-    </article>
-  </section>
+    <header class="hero">
 
-  <section class="quiz-panel" id="setupPanel">
-    <div class="section-heading">
-      <span class="eyebrow">STEP 01 · PERSONALISE YOUR QUIZ</span>
-      <h2>Choose your learning path</h2>
-      <p>Select your course and subject to begin.</p>
-    </div>
+        <div class="hero-content">
 
-    <div class="selection-grid">
-      <label>
-        Your course
-        <select id="courseSelect">
-          <option value="BCA">BCA</option>
-          <option value="BTech">B.Tech</option>
-          <option value="BSc">B.Sc.</option>
-          <option value="BCom">B.Com.</option>
-          <option value="BBA">BBA</option>
-          <option value="General">General Knowledge</option>
-        </select>
-      </label>
+            <div class="eyebrow">
+                ✨ YOUR KNOWLEDGE, YOUR REWARDS
+            </div>
 
-      <label>
-        Choose a subject
-        <select id="subjectSelect">
-          <option value="Computer">Computer Fundamentals</option>
-        </select>
-      </label>
-    </div>
+            <h1>
+                Learn something new.
+                <span>Earn something extra.</span>
+            </h1>
 
-    <div class="quiz-info">
-      <div><span>❓</span><strong>5 Questions</strong></div>
-      <div><span>⏱️</span><strong>No time limit</strong></div>
-      <div><span>⭐</span><strong>Up to 50 points</strong></div>
-    </div>
+            <p class="hero-description">
+                Turn your learning time into exciting rewards.
+                Challenge yourself with course-based quizzes,
+                improve your knowledge and earn points for your
+                Hostel Healthy Hub journey.
+            </p>
 
-    <button class="primary-button" id="startQuiz">
-      Start My Quiz <span>→</span>
-    </button>
-  </section>
+            <div class="hero-actions">
+                <a href="#quiz-area" class="primary-button">
+                    Start Learning →
+                </a>
 
-  <section class="quiz-panel quiz-area hidden" id="quizPanel">
-    <div class="quiz-top">
-      <div>
-        <span class="eyebrow" id="quizLabel">YOUR QUIZ</span>
-        <h2 id="questionNumber">Question 1 of 5</h2>
-      </div>
-      <span class="points-pill">⭐ <span id="livePoints">0</span> points earned</span>
-    </div>
+                <a href="#courses" class="secondary-button">
+                    Explore Courses
+                </a>
+            </div>
 
-    <div class="progress-track">
-      <div class="progress-fill" id="questionProgress"></div>
-    </div>
+        </div>
 
-    <div class="question-content" id="questionContent">
-      <span class="question-icon">💡</span>
-      <h2 id="questionText">Question appears here</h2>
-      <div class="options" id="optionsContainer"></div>
-      <p class="feedback" id="answerFeedback" aria-live="polite"></p>
-      <button class="primary-button hidden" id="nextQuestion">
-        Next Question →
-      </button>
-    </div>
-  </section>
+        <!-- 3D ILLUSTRATION -->
 
-  <section class="result-panel hidden" id="resultPanel">
-    <div class="result-trophy">🏆</div>
-    <span class="eyebrow">QUIZ COMPLETED</span>
-    <h2 id="resultTitle">Amazing work!</h2>
-    <p id="resultMessage">You completed your quiz.</p>
+        <div class="hero-art">
 
-    <div class="result-score">
-      <strong id="finalScore">0/5</strong>
-      <span>Correct answers</span>
-    </div>
+            <div class="scene">
 
-    <div class="result-rewards">
-      <div><span>⭐</span><strong id="earnedPoints">0</strong><small>Points earned</small></div>
-      <div><span>🎯</span><strong id="percentage">0%</strong><small>Your score</small></div>
-    </div>
+                <div class="scene-glow"></div>
 
-    <div class="result-actions">
-      <button class="primary-button" id="retryQuiz">Try Again ↻</button>
-      <a class="secondary-button" href="profile.html">View My Profile →</a>
-    </div>
-  </section>
+                <div class="orbit"></div>
+                <div class="orbit two"></div>
 
-  <section class="learning-note">
-    <span>🌱</span>
-    <div>
-      <strong>Small steps, big growth.</strong>
-      <p>Keep practising. Your points are saved in this browser for this demo. Rewards and discounts will be subject to store rules when the full system is built.</p>
-    </div>
-  </section>
+                <div class="book">
+                    <div class="book-cover">
+                        <div>
+                            <span>📚</span>
+                            <strong>LEARN<br>& GROW</strong>
+                        </div>
+                    </div>
+                    <div class="book-pages"></div>
+                </div>
 
-</main>
+                <div class="floating-icon icon-cap">🎓</div>
+                <div class="floating-icon icon-bulb">💡</div>
+                <div class="floating-icon icon-star">⭐</div>
 
-<footer>
-  <p>🌿 HOSTEL HEALTHY HUB</p>
-  <small>Eat Healthy. Learn More. Grow Together.</small>
-</footer>
+                <div class="floating-points">
+                    ✨ +10 Learning Points
+                </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- STUDENT DASHBOARD -->
+
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div>
+                <strong id="totalPoints">0</strong>
+                <small>Total Learning Points</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div>
+                <strong id="quizzesCompleted">0</strong>
+                <small>Quizzes Completed</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div>
+                <strong id="bestScore">0%</strong>
+                <small>Personal Best</small>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- COURSE EXPLORER -->
+
+    <section class="section" id="courses">
+
+        <div class="section-heading">
+            <span>Choose your learning journey</span>
+            <h2>Explore Your Courses</h2>
+            <p>Learning challenges designed around student subjects.</p>
+        </div>
+
+        <div class="course-grid">
+
+            <article class="course-card">
+                <div class="course-icon">💻</div>
+                <h3>BCA</h3>
+                <p>Explore computer fundamentals, programming,
+                    databases and logical thinking.</p>
+                <span class="course-tag">Computer Fundamentals</span>
+            </article>
+
+            <article class="course-card">
+                <div class="course-icon">⚙️</div>
+                <h3>BTech</h3>
+                <p>Challenge yourself with technology, engineering
+                    concepts and problem-solving.</p>
+                <span class="course-tag">Technology & Logic</span>
+            </article>
+
+            <article class="course-card">
+                <div class="course-icon">🔬</div>
+                <h3>BSc</h3>
+                <p>Develop scientific thinking through concepts,
+                    reasoning and subject challenges.</p>
+                <span class="course-tag">Science & Reasoning</span>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- QUIZ AREA -->
+
+    <section class="quiz-section" id="quiz-area">
+
+        <div class="quiz-container">
+
+            <div class="quiz-heading">
+                <span>THE LEARNING ARENA</span>
+                <h2>Ready for Your Challenge?</h2>
+                <p>
+                    Select your subject, test your knowledge
+                    and collect learning points.
+                </p>
+            </div>
+
+            <!-- SETUP PANEL -->
+
+            <section class="setup-panel" id="setupPanel">
+
+                <h3>Build Your Quiz</h3>
+
+                <p>
+                    Choose your learning area to begin.
+                    Every quiz contains five questions with
+                    different difficulty levels.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="courseSelect">YOUR COURSE</label>
+
+                        <select id="courseSelect">
+                            <option value="BCA">BCA</option>
+                            <option value="BTech">BTech</option>
+                            <option value="BSc">BSc</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subjectSelect">SELECT SUBJECT</label>
+
+                        <select id="subjectSelect">
+                            <option value="Computer">Computer Fundamentals</option>
+                            <option value="Web">Web Development</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="quiz-info">
+                    <span>📝 5 Questions</span>
+                    <span>⭐ 10 Points Per Correct Answer</span>
+                    <span>🎯 Mixed Difficulty</span>
+                </div>
+
+                <button type="button" class="primary-button" id="startQuiz">
+                    Start My Quiz 🚀
+                </button>
+
+            </section>
+
+            <!-- LIVE QUIZ PANEL -->
+            <!-- learn.js inserts questions into quizContent -->
+
+            <section class="quiz-panel hidden" id="quizPanel">
+
+                <div class="quiz-top">
+
+                    <div>
+                        <span id="quizLabel">YOUR QUIZ</span>
+                        <h2 id="questionNumber">Question 1 of 5</h2>
+                    </div>
+
+                    <div class="points-pill">
+                        ⭐ <span id="livePoints">0</span> Points
+                    </div>
+
+                </div>
+
+                <div id="quizContent"></div>
+
+            </section>
+
+            <!-- LEARNING NOTE -->
+
+            <div class="learning-note">
+                <span>🌱</span>
+
+                <div>
+                    <strong>Small steps, big growth.</strong>
+
+                    <p>
+                        Keep practising. Your points are saved in this
+                        browser for this demo. Rewards and discounts
+                        are subject to store rules when the full system
+                        is built.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>🌿 HOSTEL HEALTHY HUB</p>
+        <small>Eat Healthy. Learn More. Grow Together.</small>
+        <br><br>
+        <small>© <span id="year"></span> Hostel Healthy Hub</small>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+    <!-- Load quiz JavaScript after the page elements -->
+
+    <script src="learn.js"></script>
 
 </body>
 </html>
