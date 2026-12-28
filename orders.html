@@ -14,6 +14,7 @@
     --dark: #103725;
     --gold: #c49335;
     --muted: #718078;
+    --light: #f7f8f2;
 }
 
 * {
@@ -24,7 +25,7 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: #f7f8f2;
+    background: var(--light);
     color: #183c2b;
 }
 
@@ -101,6 +102,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
     margin-bottom: 25px;
 }
 
@@ -129,14 +131,8 @@ body {
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .order-header {
@@ -170,19 +166,26 @@ body {
     color: #91651b;
 }
 
-.status.confirmed {
+.status.confirmed,
+.status.delivered {
     background: #e4f3e5;
     color: #27643b;
 }
 
-.status.cancelled {
+.status.cancelled,
+.status.rejected {
     background: #fce9e7;
     color: #ae493f;
 }
 
-.status.pending {
-    background: #fff2d6;
-    color: #91651b;
+.status.progress {
+    background: #e8edff;
+    color: #425a9a;
+}
+
+.status.ready {
+    background: #e3f4f3;
+    color: #24716b;
 }
 
 .order-body {
@@ -219,6 +222,123 @@ body {
     color: var(--green);
 }
 
+/* ORDER TRACKING */
+
+.tracking-box {
+    margin-top: 22px;
+    padding: 20px;
+    background: #f9fbf7;
+    border: 1px solid #e9eee5;
+    border-radius: 14px;
+}
+
+.tracking-title {
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    gap: 5px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    height: 4px;
+    background: #e1e8df;
+    left: 8%;
+    right: 8%;
+    top: 12px;
+    z-index: 0;
+}
+
+.timeline-progress {
+    position: absolute;
+    height: 4px;
+    background: #3d8957;
+    left: 8%;
+    top: 12px;
+    z-index: 1;
+    transition: width .4s ease;
+}
+
+.track-step {
+    position: relative;
+    z-index: 2;
+    width: 20%;
+    text-align: center;
+    font-size: 10px;
+    color: #89958c;
+}
+
+.track-dot {
+    width: 27px;
+    height: 27px;
+    margin: 0 auto 9px;
+    border-radius: 50%;
+    background: #e1e8df;
+    border: 4px solid white;
+    box-shadow: 0 0 0 1px #d9e2d8;
+}
+
+.track-step.done {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.track-step.done .track-dot {
+    background: #3d8957;
+    box-shadow: 0 0 0 1px #3d8957;
+}
+
+.track-step.current {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.track-step.current .track-dot {
+    background: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold);
+}
+
+.tracking-message {
+    margin-top: 20px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #edf4e8;
+    color: var(--green);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.payment-box {
+    margin-top: 17px;
+    padding: 15px;
+    background: #fffaf0;
+    border: 1px solid #f0e5cb;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.payment-box strong {
+    color: var(--green);
+}
+
+.payment-approved {
+    background: #edf7ed;
+    border-color: #d7e9d7;
+}
+
+.payment-rejected {
+    background: #fff0ed;
+    border-color: #f0d7d2;
+}
+
 .order-bottom {
     display: flex;
     justify-content: space-between;
@@ -239,6 +359,7 @@ body {
     font-size: 21px;
     font-weight: 800;
     color: var(--green);
+    margin-bottom: 10px;
 }
 
 .action-buttons {
@@ -321,6 +442,8 @@ body {
     background: white;
     border-radius: 20px;
     width: min(480px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
     padding: 28px;
     animation: appear .3s ease;
 }
@@ -357,18 +480,31 @@ footer {
 }
 
 @media(max-width: 700px) {
-    .nav-links {
-        gap: 10px;
-    }
-
-    .nav-links a:not(.active) {
-        display: none;
-    }
+    .nav-links { gap: 10px; }
+    .nav-links a:not(.active) { display: none; }
 
     .order-header,
     .order-body,
     .order-bottom {
         padding: 17px;
+    }
+
+    .tracking-box {
+        padding: 14px 8px;
+    }
+
+    .track-step {
+        font-size: 8px;
+    }
+
+    .track-dot {
+        width: 22px;
+        height: 22px;
+    }
+
+    .timeline::before,
+    .timeline-progress {
+        top: 10px;
     }
 }
 </style>
@@ -393,7 +529,7 @@ footer {
 <section class="hero">
     <div class="eyebrow">YOUR SHOPPING JOURNEY</div>
     <h1>My Orders 📦</h1>
-    <p>Every order, every update, all in one place.</p>
+    <p>Track your orders, check payment approvals and stay updated.</p>
 </section>
 
 <main class="container">
@@ -427,10 +563,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const modal = document.getElementById("detailsModal");
     const modalDetails = document.getElementById("modalDetails");
 
+    const ORDER_KEY = "hhhOrders";
+
+    const trackingSteps = [
+        "CONFIRMED",
+        "PREPARING",
+        "READY FOR PICKUP",
+        "DELIVERED"
+    ];
+
     function getOrders() {
         try {
             const data = JSON.parse(
-                localStorage.getItem("hhhOrders") || "[]"
+                localStorage.getItem(ORDER_KEY) || "[]"
             );
 
             return Array.isArray(data) ? data : [];
@@ -442,7 +587,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function saveOrders(orders) {
-        localStorage.setItem("hhhOrders", JSON.stringify(orders));
+        localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
         renderOrders();
     }
 
@@ -477,31 +622,184 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function getStatus(order) {
-        if (order.status === "CANCELLED") {
-            return {
-                text: "Cancelled",
-                className: "cancelled"
-            };
+        const status = String(order.status || "").toUpperCase();
+
+        if (status === "CANCELLED") {
+            return { text: "Cancelled", className: "cancelled" };
         }
 
-        if (order.status === "DEMO - NOT SENT TO STORE") {
-            return {
-                text: "Demo · Not Confirmed",
-                className: "pending"
-            };
+        if (status === "DEMO - NOT SENT TO STORE") {
+            return { text: "Awaiting Store Confirmation", className: "pending" };
         }
 
-        if (order.status === "CONFIRMED") {
-            return {
-                text: "Confirmed",
-                className: "confirmed"
-            };
+        if (status === "CONFIRMED") {
+            return { text: "Confirmed", className: "confirmed" };
+        }
+
+        if (status === "PREPARING") {
+            return { text: "Being Prepared", className: "progress" };
+        }
+
+        if (status === "READY FOR PICKUP") {
+            return { text: "Ready for Pickup", className: "ready" };
+        }
+
+        if (status === "DELIVERED") {
+            return { text: "Delivered", className: "delivered" };
         }
 
         return {
-            text: escapeHTML(order.status || "Pending"),
+            text: order.status || "Pending",
             className: "pending"
         };
+    }
+
+    function getTrackingMessage(status) {
+        const messages = {
+            "DEMO - NOT SENT TO STORE":
+                "Your order has been placed. The store has not confirmed it yet.",
+
+            "CONFIRMED":
+                "Good news! The store has accepted your order.",
+
+            "PREPARING":
+                "Your items are being prepared by the store team.",
+
+            "READY FOR PICKUP":
+                "Your order is ready! Please collect it from the store.",
+
+            "DELIVERED":
+                "Your order has been completed. Enjoy your healthy shopping!",
+
+            "CANCELLED":
+                "This order has been cancelled."
+        };
+
+        return messages[status] || "Your order status will be updated by the store.";
+    }
+
+    function getTrackingHTML(status) {
+        if (status === "CANCELLED") {
+            return `
+                <div class="tracking-message">
+                    ❌ This order was cancelled.
+                </div>
+            `;
+        }
+
+        if (status === "DEMO - NOT SENT TO STORE") {
+            return `
+                <div class="tracking-message">
+                    ⏳ Waiting for the store to confirm your order.
+                </div>
+            `;
+        }
+
+        const currentIndex = trackingSteps.indexOf(status);
+
+        if (currentIndex === -1) {
+            return `
+                <div class="tracking-message">
+                    ${escapeHTML(getTrackingMessage(status))}
+                </div>
+            `;
+        }
+
+        const progress = currentIndex / (trackingSteps.length - 1) * 84;
+
+        const labels = [
+            "Confirmed",
+            "Preparing",
+            "Ready",
+            "Delivered"
+        ];
+
+        return `
+            <div class="tracking-box">
+
+                <div class="tracking-title">
+                    📍 Order Progress
+                </div>
+
+                <div class="timeline">
+
+                    <div class="timeline-progress"
+                         style="width:${progress}%">
+                    </div>
+
+                    ${labels.map((label, index) => {
+
+                        let className = "";
+
+                        if (index < currentIndex) {
+                            className = "done";
+                        } else if (index === currentIndex) {
+                            className = "current";
+                        }
+
+                        return `
+                            <div class="track-step ${className}">
+                                <div class="track-dot"></div>
+                                ${label}
+                            </div>
+                        `;
+                    }).join("")}
+
+                </div>
+
+                <div class="tracking-message">
+                    ${escapeHTML(getTrackingMessage(status))}
+                </div>
+
+            </div>
+        `;
+    }
+
+    function getPaymentHTML(order) {
+        const method = String(order.paymentMethod || "Not available");
+        const paymentStatus = String(order.paymentStatus || "Not available");
+
+        if (method.toLowerCase() === "pay later") {
+
+            const lower = paymentStatus.toLowerCase();
+
+            let extraClass = "";
+            let icon = "⏳";
+
+            if (lower.includes("reject")) {
+                extraClass = "payment-rejected";
+                icon = "❌";
+            } else if (
+                lower.includes("approv") ||
+                lower.includes("accepted")
+            ) {
+                extraClass = "payment-approved";
+                icon = "✅";
+            }
+
+            return `
+                <div class="payment-box ${extraClass}">
+                    <strong>💳 Pay Later Request</strong>
+                    <br>
+                    ${icon}
+                    ${escapeHTML(paymentStatus)}
+                    <br>
+                    <small>
+                        Pay Later requires approval from your store manager.
+                    </small>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="payment-box">
+                <strong>💳 Payment Method:</strong>
+                ${escapeHTML(method)}
+                <br>
+                <strong>Payment Status:</strong>
+                ${escapeHTML(paymentStatus)}
+            </div>
+        `;
     }
 
     function renderOrders() {
@@ -529,6 +827,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         ordersContainer.innerHTML = orders.map((order, index) => {
 
+            const statusValue = String(order.status || "").toUpperCase();
             const status = getStatus(order);
 
             const items = Array.isArray(order.items)
@@ -566,7 +865,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         </div>
 
                         <span class="status ${status.className}">
-                            ${status.text}
+                            ${escapeHTML(status.text)}
                         </span>
 
                     </div>
@@ -586,15 +885,18 @@ document.addEventListener("DOMContentLoaded", function () {
                             ${itemHTML || "<p>No item details available.</p>"}
                         </div>
 
+                        ${getTrackingHTML(statusValue)}
+
+                        ${getPaymentHTML(order)}
+
                     </div>
 
                     <div class="order-bottom">
 
                         <div class="payment-info">
-                            Payment: ${escapeHTML(order.paymentMethod)}
+                            Payment: ${escapeHTML(order.paymentMethod || "Not available")}
                             <br>
-                            Payment status:
-                            ${escapeHTML(order.paymentStatus || "Not available")}
+                            Order: ${escapeHTML(order.status || "Pending")}
                         </div>
 
                         <div>
@@ -603,6 +905,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             </div>
 
                             <div class="action-buttons">
+
                                 <button
                                     class="action-btn details-btn"
                                     data-action="details"
@@ -611,17 +914,18 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </button>
 
                                 ${
-                                    order.status === "DEMO - NOT SENT TO STORE"
+                                    statusValue === "DEMO - NOT SENT TO STORE"
                                     ? `
                                     <button
                                         class="action-btn cancel-btn"
                                         data-action="cancel"
                                         data-index="${index}">
-                                        Cancel Demo
+                                        Cancel Order
                                     </button>
                                     `
                                     : ""
                                 }
+
                             </div>
                         </div>
 
@@ -664,6 +968,22 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${formatDate(order.createdAt)}
                     <br>
 
+                    <strong>Student:</strong>
+                    ${escapeHTML(order.studentName)}
+                    <br>
+
+                    <strong>Hostel:</strong>
+                    ${escapeHTML(order.hostelName)}
+                    <br>
+
+                    <strong>Room:</strong>
+                    ${escapeHTML(order.roomNumber)}
+                    <br>
+
+                    <strong>Phone:</strong>
+                    ${escapeHTML(order.phoneNumber)}
+                    <br>
+
                     <strong>Payment:</strong>
                     ${escapeHTML(order.paymentMethod)}
                     <br>
@@ -691,6 +1011,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     <p>
                         ${escapeHTML(item.name)} ×
                         ${Number(item.quantity) || 0}
+                        — ${money(
+                            (Number(item.price) || 0) *
+                            (Number(item.quantity) || 0)
+                        )}
                     </p>
                 `).join("")}
             `;
@@ -700,23 +1024,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (action === "cancel") {
 
+            if (order.status !== "DEMO - NOT SENT TO STORE") {
+                alert("Only unconfirmed demo orders can be cancelled here.");
+                return;
+            }
+
             const confirmed = confirm(
-                "Cancel this demo order?"
+                "Are you sure you want to cancel this order?"
             );
 
             if (!confirmed) return;
 
-            const originalIndex =
-                getOrders().findIndex(item => item.id === order.id);
+            const updatedOrders = getOrders();
+
+            const originalIndex = updatedOrders.findIndex(
+                item => item.id === order.id
+            );
 
             if (originalIndex === -1) return;
-
-            const updatedOrders = getOrders();
 
             updatedOrders[originalIndex].status = "CANCELLED";
             updatedOrders[originalIndex].paymentStatus = "Not applicable";
 
             saveOrders(updatedOrders);
+
+            alert("Your order has been cancelled.");
         }
 
     });
@@ -729,6 +1061,13 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.addEventListener("click", function (event) {
         if (event.target === modal) {
             modal.classList.remove("show");
+        }
+    });
+
+    // Refresh when another browser tab updates the orders.
+    window.addEventListener("storage", function (event) {
+        if (event.key === ORDER_KEY) {
+            renderOrders();
         }
     });
 
