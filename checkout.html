@@ -10,318 +10,309 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
-    --green: #174d35;
-    --dark: #103725;
-    --gold: #c49335;
-    --light: #f5f8ef;
-    --muted: #718078;
+    --green:#174d35;
+    --dark:#103725;
+    --gold:#c49335;
+    --light:#f5f8ef;
+    --muted:#718078;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
-    background: #f7f8f2;
-    color: #183c2b;
+    font-family:'DM Sans',sans-serif;
+    background:#f7f8f2;
+    color:#183c2b;
 }
 
 .navbar {
-    min-height: 75px;
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    border-bottom: 1px solid #e7eee5;
+    min-height:75px;
+    padding:15px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    border-bottom:1px solid #e7eee5;
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: 800;
-    color: var(--green);
-    text-decoration: none;
+    font-size:21px;
+    font-weight:800;
+    color:var(--green);
+    text-decoration:none;
 }
 
-.logo span {
-    color: var(--gold);
-}
+.logo span {color:var(--gold);}
 
 .back-link {
-    color: var(--green);
-    text-decoration: none;
-    font-weight: 700;
+    color:var(--green);
+    text-decoration:none;
+    font-weight:700;
 }
 
 .hero {
-    padding: 48px 7%;
-    background: linear-gradient(120deg, #edf4e8, #faf8ed);
+    padding:48px 7%;
+    background:linear-gradient(120deg,#edf4e8,#faf8ed);
 }
 
 .eyebrow {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    color:var(--gold);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
 }
 
 .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 5vw, 50px);
-    margin: 12px 0;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(35px,5vw,50px);
+    margin:12px 0;
 }
 
 .hero p {
-    color: var(--muted);
-    line-height: 1.7;
+    color:var(--muted);
+    line-height:1.7;
 }
 
 .container {
-    width: min(1100px, 88%);
-    margin: 40px auto 75px;
+    width:min(1100px,88%);
+    margin:40px auto 75px;
 }
 
 .checkout-layout {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 25px;
-    align-items: start;
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:25px;
+    align-items:start;
 }
 
 .panel {
-    background: white;
-    border: 1px solid #e8eee5;
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 12px 35px #193d2610;
-    margin-bottom: 22px;
+    background:white;
+    border:1px solid #e8eee5;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 12px 35px #193d2610;
+    margin-bottom:22px;
 }
 
 .panel h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 23px;
-    margin-bottom: 20px;
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+    margin-bottom:20px;
 }
 
-.field {
-    margin-bottom: 17px;
-}
+.field {margin-bottom:17px;}
 
 .field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:8px;
 }
 
-.field input, .field textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #dfe8dc;
-    border-radius: 10px;
-    outline: none;
-    font: inherit;
-    background: #fcfdfb;
+.field input,
+.field textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid #dfe8dc;
+    border-radius:10px;
+    outline:none;
+    font:inherit;
+    background:#fcfdfb;
 }
 
-.field input:focus, .field textarea:focus {
-    border-color: #43855c;
-    box-shadow: 0 0 0 3px #43855c15;
+.field input:focus,
+.field textarea:focus {
+    border-color:#43855c;
+    box-shadow:0 0 0 3px #43855c15;
 }
 
 .field textarea {
-    resize: vertical;
-    min-height: 75px;
+    resize:vertical;
+    min-height:75px;
 }
 
 .payment-option {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    border: 1px solid #e2e9df;
-    border-radius: 14px;
-    padding: 17px;
-    margin-bottom: 13px;
-    cursor: pointer;
-    transition: .2s;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    border:1px solid #e2e9df;
+    border-radius:14px;
+    padding:17px;
+    margin-bottom:13px;
+    cursor:pointer;
+    transition:.2s;
 }
 
 .payment-option:hover {
-    border-color: #7ca486;
-    background: #f8fbf5;
+    border-color:#7ca486;
+    background:#f8fbf5;
 }
 
 .payment-option:has(input:checked) {
-    border: 2px solid var(--green);
-    background: #f1f7ec;
+    border:2px solid var(--green);
+    background:#f1f7ec;
 }
 
 .payment-option input {
-    accent-color: var(--green);
-    margin-top: 5px;
-    width: 17px;
-    height: 17px;
+    accent-color:var(--green);
+    margin-top:5px;
+    width:17px;
+    height:17px;
 }
 
-.payment-icon {
-    font-size: 26px;
-}
+.payment-icon {font-size:26px;}
 
 .payment-title {
-    font-weight: 800;
-    margin-bottom: 5px;
+    font-weight:800;
+    margin-bottom:5px;
 }
 
 .payment-description {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.6;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
 }
 
 .notice {
-    background: #fff8e8;
-    border: 1px solid #f1dfb9;
-    color: #85652c;
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 12px;
-    line-height: 1.7;
-    margin-top: 15px;
+    background:#fff8e8;
+    border:1px solid #f1dfb9;
+    color:#85652c;
+    border-radius:12px;
+    padding:14px;
+    font-size:12px;
+    line-height:1.7;
+    margin-top:15px;
 }
 
 .order-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 16px 0;
-    color: #68766d;
-    font-size: 14px;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin:16px 0;
+    color:#68766d;
+    font-size:14px;
 }
 
-.order-line strong {
-    color: #203e2d;
-}
+.order-line strong {color:#203e2d;}
 
 .total-line {
-    border-top: 1px dashed #dce4d9;
-    padding-top: 20px;
-    color: var(--green);
-    font-size: 19px;
-    font-weight: 800;
+    border-top:1px dashed #dce4d9;
+    padding-top:20px;
+    color:var(--green);
+    font-size:19px;
+    font-weight:800;
 }
 
 .place-order {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(120deg, #174d35, #28734c);
-    color: white;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    margin-top: 20px;
-    box-shadow: 0 9px 20px #174d3530;
-    transition: .25s;
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(120deg,#174d35,#28734c);
+    color:white;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    margin-top:20px;
+    box-shadow:0 9px 20px #174d3530;
+    transition:.25s;
 }
 
-.place-order:hover {
-    transform: translateY(-3px);
-}
+.place-order:hover {transform:translateY(-3px);}
 
 .place-order:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-    transform: none;
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
 }
 
 .small-note {
-    font-size: 11px;
-    color: var(--muted);
-    text-align: center;
-    margin-top: 14px;
-    line-height: 1.6;
+    font-size:11px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:14px;
+    line-height:1.6;
 }
 
 .empty {
-    background: white;
-    padding: 40px 20px;
-    border-radius: 18px;
-    text-align: center;
+    background:white;
+    padding:40px 20px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.empty p {
+    color:var(--muted);
+    margin-top:10px;
 }
 
 .empty a {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 12px 22px;
-    background: var(--green);
-    color: white;
-    border-radius: 10px;
-    text-decoration: none;
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 22px;
+    background:var(--green);
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
 }
 
 .success {
-    display: none;
-    background: white;
-    border-radius: 22px;
-    padding: 40px 25px;
-    text-align: center;
-    max-width: 650px;
-    margin: 30px auto;
-    box-shadow: 0 15px 40px #193d2610;
-    animation: appear .4s ease;
+    display:none;
+    background:white;
+    border-radius:22px;
+    padding:40px 25px;
+    text-align:center;
+    max-width:650px;
+    margin:30px auto;
+    box-shadow:0 15px 40px #193d2610;
+    animation:appear .4s ease;
 }
 
-.success-icon {
-    font-size: 65px;
-}
+.success-icon {font-size:65px;}
 
 .success h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    margin: 15px 0;
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    margin:15px 0;
 }
 
 .success p {
-    color: var(--muted);
-    line-height: 1.7;
+    color:var(--muted);
+    line-height:1.7;
 }
 
 .success a {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 14px 24px;
-    border-radius: 12px;
-    background: var(--green);
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
+    display:inline-block;
+    margin-top:22px;
+    padding:14px 24px;
+    border-radius:12px;
+    background:var(--green);
+    color:white;
+    text-decoration:none;
+    font-weight:700;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {opacity:0;transform:translateY(15px);}
+    to {opacity:1;transform:translateY(0);}
 }
 
 footer {
-    background: var(--dark);
-    color: #dce9dc;
-    padding: 28px;
-    text-align: center;
-    font-size: 13px;
+    background:var(--dark);
+    color:#dce9dc;
+    padding:28px;
+    text-align:center;
+    font-size:13px;
 }
 
-@media(max-width: 760px) {
-    .checkout-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .panel {
-        padding: 18px;
-    }
+@media(max-width:760px) {
+    .checkout-layout {grid-template-columns:1fr;}
+    .panel {padding:18px;}
+    .hero {padding:35px 7%;}
 }
 </style>
 </head>
@@ -352,8 +343,8 @@ footer {
     <div id="checkoutContent" class="checkout-layout">
 
         <section>
-
             <div class="panel">
+
                 <h2>👤 Student Details</h2>
 
                 <form id="checkoutForm">
@@ -431,7 +422,6 @@ footer {
 
                 </form>
             </div>
-
         </section>
 
         <aside>
@@ -480,11 +470,16 @@ footer {
         <div class="success-icon">🎉</div>
         <h2>Demo Order Saved!</h2>
         <p id="successDetails"></p>
+
         <p style="margin-top:12px">
             Your demo order is saved in this browser only.
             It has not been sent to a store or confirmed for delivery.
         </p>
+
         <a href="index.html">Back to Home</a>
+        <a href="orders.html" style="margin-left:8px;background:#c49335;">
+            View Orders
+        </a>
     </div>
 
 </main>
@@ -500,82 +495,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const emptyMessage = document.getElementById("emptyMessage");
     const checkoutForm = document.getElementById("checkoutForm");
     const successMessage = document.getElementById("successMessage");
+    const placeOrderButton = document.getElementById("placeOrder");
 
-    const products = {
-        "Fresh Apples": { price: 80 },
-        "Rolled Oats": { price: 65 },
-        "Almonds": { price: 120 },
-        "Bananas": { price: 40 }
-    };
+    const PRODUCT_KEY = "hhhProducts";
+    const CART_KEY = "hhhCart";
+    const ORDER_KEY = "hhhOrders";
 
-    function getCart() {
+    function readStorage(key, fallback) {
         try {
-            const cart = JSON.parse(
-                localStorage.getItem("hhhCart") || "[]"
-            );
-
-            if (!Array.isArray(cart)) return [];
-
-            return cart.filter(item =>
-                item &&
-                typeof item.name === "string" &&
-                Number(item.quantity) > 0
-            );
-
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
         } catch (error) {
-            return [];
+            console.error("Storage error:", error);
+            return fallback;
         }
     }
 
     function money(value) {
-        return "₹" + Number(value).toFixed(2);
+        return "₹" + Number(value || 0).toFixed(2);
     }
-
-    const cart = getCart();
-
-    if (cart.length === 0) {
-        checkoutContent.style.display = "none";
-        emptyMessage.style.display = "block";
-        return;
-    }
-
-    let subtotal = 0;
-    let itemHTML = "";
-
-    cart.forEach(function (item) {
-
-        const product = products[item.name];
-
-        if (!product) {
-            throw new Error(
-                "Price not configured for product: " + item.name
-            );
-        }
-
-        const quantity = Math.floor(Number(item.quantity));
-        const itemTotal = product.price * quantity;
-
-        subtotal += itemTotal;
-
-        itemHTML += `
-            <div class="order-line">
-                <span>${escapeHTML(item.name)} × ${quantity}</span>
-                <strong>${money(itemTotal)}</strong>
-            </div>
-        `;
-    });
-
-    const delivery = subtotal >= 299 ? 0 : 20;
-    const total = subtotal + delivery;
-
-    document.getElementById("orderItems").innerHTML = itemHTML;
-    document.getElementById("subtotal").textContent = money(subtotal);
-    document.getElementById("delivery").textContent =
-        delivery === 0 ? "FREE" : money(delivery);
-    document.getElementById("grandTotal").textContent = money(total);
 
     function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, character => ({
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
@@ -584,10 +525,126 @@ document.addEventListener("DOMContentLoaded", function () {
         })[character]);
     }
 
-    checkoutForm.addEventListener("submit", function (event) {
+    function getCart() {
+        const cart = readStorage(CART_KEY, []);
+
+        if (!Array.isArray(cart)) return [];
+
+        return cart.filter(item =>
+            item &&
+            typeof item.name === "string" &&
+            Number.isInteger(Number(item.quantity)) &&
+            Number(item.quantity) > 0
+        );
+    }
+
+    let cart = getCart();
+
+    const inventoryData = readStorage(PRODUCT_KEY, []);
+    const products = Array.isArray(inventoryData) ? inventoryData : [];
+
+    if (cart.length === 0) {
+        checkoutContent.style.display = "none";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    let subtotal = 0;
+    let preparedItems = [];
+    let itemHTML = "";
+
+    try {
+
+        cart.forEach(function(item) {
+
+            const product = products.find(function(p) {
+
+                if (
+                    item.id !== undefined &&
+                    item.id !== null &&
+                    p.id !== undefined &&
+                    String(p.id) === String(item.id)
+                ) {
+                    return true;
+                }
+
+                return String(p.name || "").trim().toLowerCase() ===
+                    String(item.name).trim().toLowerCase();
+            });
+
+            const savedPrice = Number(item.price);
+            const inventoryPrice = product ? Number(product.price) : NaN;
+
+            const price =
+                Number.isFinite(savedPrice) && savedPrice > 0
+                    ? savedPrice
+                    : inventoryPrice;
+
+            if (!Number.isFinite(price) || price <= 0) {
+                throw new Error("Price unavailable for " + item.name);
+            }
+
+            const quantity = Math.floor(Number(item.quantity));
+
+            if (!Number.isInteger(quantity) || quantity <= 0) {
+                throw new Error("Invalid quantity for " + item.name);
+            }
+
+            const itemTotal = price * quantity;
+
+            subtotal += itemTotal;
+
+            preparedItems.push({
+                id: product ? product.id : item.id,
+                name: item.name,
+                price: price,
+                unit: item.unit || (product && product.unit) || "piece",
+                quantity: quantity,
+                total: itemTotal
+            });
+
+            itemHTML += `
+                <div class="order-line">
+                    <span>${escapeHTML(item.name)} × ${quantity}</span>
+                    <strong>${money(itemTotal)}</strong>
+                </div>
+            `;
+
+        });
+
+    } catch (error) {
+
+        checkoutContent.style.display = "none";
+        emptyMessage.style.display = "block";
+
+        emptyMessage.innerHTML = `
+            <h2>Unable to calculate your order</h2>
+            <p>${escapeHTML(error.message)}</p>
+            <a href="cart.html">Return to Cart</a>
+        `;
+
+        console.error(error);
+        return;
+    }
+
+    const delivery = subtotal >= 299 ? 0 : 20;
+    const total = subtotal + delivery;
+
+    document.getElementById("orderItems").innerHTML = itemHTML;
+    document.getElementById("subtotal").textContent = money(subtotal);
+
+    document.getElementById("delivery").textContent =
+        delivery === 0 ? "FREE" : money(delivery);
+
+    document.getElementById("grandTotal").textContent = money(total);
+
+    checkoutForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
         if (!checkoutForm.reportValidity()) return;
+
+        if (placeOrderButton.disabled) return;
 
         const currentCart = getCart();
 
@@ -597,51 +654,99 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const paymentMethod = document.querySelector(
+        if (JSON.stringify(currentCart) !== JSON.stringify(cart)) {
+            alert("Your cart has changed. Please refresh checkout and review your order.");
+            return;
+        }
+
+        const paymentInput = document.querySelector(
             'input[name="payment"]:checked'
-        ).value;
+        );
+
+        if (!paymentInput) {
+            alert("Please select a payment method.");
+            return;
+        }
+
+        const paymentMethod = paymentInput.value;
 
         const order = {
+
             id: "HHH-" + Date.now(),
-            studentName: document.getElementById("studentName").value.trim(),
-            hostelName: document.getElementById("hostelName").value.trim(),
-            roomNumber: document.getElementById("roomNumber").value.trim(),
-            phoneNumber: document.getElementById("phoneNumber").value.trim(),
-            instructions: document.getElementById("instructions").value.trim(),
+
+            studentName:
+                document.getElementById("studentName").value.trim(),
+
+            hostelName:
+                document.getElementById("hostelName").value.trim(),
+
+            roomNumber:
+                document.getElementById("roomNumber").value.trim(),
+
+            phoneNumber:
+                document.getElementById("phoneNumber").value.trim(),
+
+            instructions:
+                document.getElementById("instructions").value.trim(),
+
             paymentMethod: paymentMethod,
-            items: currentCart,
+
+            items: preparedItems,
+
             subtotal: subtotal,
             delivery: delivery,
             total: total,
+
             status: "DEMO - NOT SENT TO STORE",
+
+            inventoryDeducted: false,
+            inventoryRestored: false,
+
             paymentStatus: paymentMethod === "Pay Later"
                 ? "Awaiting store approval"
                 : "Pay on delivery",
+
             createdAt: new Date().toISOString()
         };
 
-        // Save demo order in browser storage
+        placeOrderButton.disabled = true;
+        placeOrderButton.textContent = "Saving Order...";
+
         try {
-            const previousOrders = JSON.parse(
-                localStorage.getItem("hhhOrders") || "[]"
-            );
+
+            const previousOrders = readStorage(ORDER_KEY, []);
 
             if (!Array.isArray(previousOrders)) {
-                throw new Error("Invalid order history");
+                throw new Error("Invalid order history.");
             }
 
             previousOrders.push(order);
 
             localStorage.setItem(
-                "hhhOrders",
+                ORDER_KEY,
                 JSON.stringify(previousOrders)
             );
 
-            // Clear cart only after successful save
-            localStorage.removeItem("hhhCart");
+            // Verify that the order was saved.
+            const savedOrders = readStorage(ORDER_KEY, []);
+
+            const savedOrder = Array.isArray(savedOrders)
+                ? savedOrders.find(existing => existing.id === order.id)
+                : null;
+
+            if (!savedOrder) {
+                throw new Error("Order could not be verified.");
+            }
+
+            // Clear cart only after successful order saving.
+            localStorage.removeItem(CART_KEY);
 
         } catch (error) {
-            alert("Could not save your demo order. Please try again.");
+
+            placeOrderButton.disabled = false;
+            placeOrderButton.textContent = "Confirm Demo Order →";
+
+            alert("Could not save your order. Please try again.");
             console.error(error);
             return;
         }
@@ -652,8 +757,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.getElementById("successDetails").textContent =
             "Demo Order ID: " + order.id +
-            " | Total: " + money(total) +
+            " | Total: " + money(order.total) +
             " | Payment: " + paymentMethod;
+
+        window.scrollTo({top:0,behavior:"smooth"});
+
     });
 
 });

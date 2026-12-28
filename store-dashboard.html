@@ -454,7 +454,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const PRODUCT_KEY = "hhhProducts";
     const ORDER_KEY = "hhhOrders";
 
-    // ORIGINAL 34 STORE PRODUCTS
+    // DEFAULT 34 STORE PRODUCTS
     const demoProducts = [
         {id:1,name:"Fresh Apples",category:"Fruits",price:80,stock:10,unit:"500g"},
         {id:2,name:"Bananas",category:"Fruits",price:40,stock:10,unit:"dozen"},
@@ -506,6 +506,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    let products = readStorage(PRODUCT_KEY, []);
+    let orders = readStorage(ORDER_KEY, []);
+    let editingId = null;
+
+    if (!Array.isArray(products)) products = [];
+    if (!Array.isArray(orders)) orders = [];
+
     function saveProducts() {
         localStorage.setItem(PRODUCT_KEY, JSON.stringify(products));
     }
@@ -514,14 +521,7 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
     }
 
-    let products = readStorage(PRODUCT_KEY, []);
-    let orders = readStorage(ORDER_KEY, []);
-    let editingId = null;
-
-    if (!Array.isArray(products)) products = [];
-    if (!Array.isArray(orders)) orders = [];
-
-    // Normalize older inventory formats without losing stock.
+    // Normalize old inventory formats without losing stock.
     products = products.map(function(product) {
         const stock = typeof product.stock === "boolean"
             ? Math.max(0, Number(product.stockQuantity) || 0)
@@ -535,8 +535,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     });
 
-    // Merge defaults by product name.
-    // Existing products retain their current price and stock.
+    // Add missing default products without overwriting existing data.
     demoProducts.forEach(function(defaultProduct) {
         const exists = products.some(function(product) {
             return String(product.name || "").trim().toLowerCase() ===
@@ -767,6 +766,103 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("searchProduct").addEventListener("input",renderProducts);
     document.getElementById("stockFilter").addEventListener("change",renderProducts);
 
+    function findInventoryProduct(orderItem) {
+        return products.find(function(product) {
+            if (orderItem.id !== undefined && orderItem.id !== null &&
+                String(product.id) === String(orderItem.id)) return true;
+
+            return String(product.name || "").trim().toLowerCase() ===
+                String(orderItem.name || "").trim().toLowerCase();
+        });
+    }
+
+    function processInventoryForStatus(order, nextStatus) {
+        const previousStatus = String(order.status || "").toUpperCase();
+
+        const isAlreadyConfirmed = [
+            "CONFIRMED",
+            "PREPARING",
+            "READY FOR PICKUP",
+            "DELIVERED"
+        ].includes(previousStatus);
+
+        const willBeConfirmed = [
+            "CONFIRMED",
+            "PREPARING",
+            "READY FOR PICKUP",
+            "DELIVERED"
+        ].includes(nextStatus);
+
+        // Deduct stock only once.
+        if (willBeConfirmed && !order.inventoryDeducted) {
+            if (!Array.isArray(order.items) || order.items.length === 0) {
+                return "This order has no valid items. Inventory was not changed.";
+            }
+
+            const requirements = [];
+
+            for (const item of order.items) {
+                const product = findInventoryProduct(item);
+                const quantity = Math.floor(Number(item.quantity));
+
+                if (!product || !Number.isInteger(quantity) || quantity <= 0) {
+                    return "Could not match every order item to inventory. No stock was deducted.";
+                }
+
+                const existing = requirements.find(entry => entry.product === product);
+
+                if (existing) {
+                    existing.quantity += quantity;
+                } else {
+                    requirements.push({product, quantity});
+                }
+            }
+
+            const unavailable = requirements.find(entry =>
+                Number(entry.product.stock || 0) < entry.quantity
+            );
+
+            if (unavailable) {
+                return "Not enough stock for " + unavailable.product.name +
+                    ". Available: " + Number(unavailable.product.stock || 0) +
+                    ", required: " + unavailable.quantity +
+                    ". No stock was deducted.";
+            }
+
+            requirements.forEach(function(entry) {
+                entry.product.stock = Number(entry.product.stock || 0) - entry.quantity;
+            });
+
+            order.inventoryDeducted = true;
+            order.inventoryDeductedAt = new Date().toISOString();
+
+            saveProducts();
+        }
+
+        // Restore stock once when a confirmed order is cancelled.
+        if (nextStatus === "CANCELLED" &&
+            isAlreadyConfirmed &&
+            order.inventoryDeducted &&
+            !order.inventoryRestored) {
+
+            (order.items || []).forEach(function(item) {
+                const product = findInventoryProduct(item);
+                const quantity = Math.floor(Number(item.quantity));
+
+                if (product && Number.isInteger(quantity) && quantity > 0) {
+                    product.stock = Number(product.stock || 0) + quantity;
+                }
+            });
+
+            order.inventoryRestored = true;
+            order.inventoryRestoredAt = new Date().toISOString();
+
+            saveProducts();
+        }
+
+        return null;
+    }
+
     function renderOrders() {
         const container = document.getElementById("ordersList");
         container.innerHTML = "";
@@ -837,11 +933,42 @@ document.addEventListener("DOMContentLoaded", function () {
                 const index = orders.findIndex(item => item.id === order.id);
                 if (index === -1) return;
 
-                orders[index].status = select.value;
+                const nextStatus = select.value;
+                const currentOrder = orders[index];
+
+                if (nextStatus === currentOrder.status) {
+                    alert("This order already has that status.");
+                    return;
+                }
+
+                const inventoryError = processInventoryForStatus(
+                    currentOrder,
+                    nextStatus
+                );
+
+                if (inventoryError) {
+                    alert(inventoryError);
+                    select.value = currentOrder.status || "DEMO - NOT SENT TO STORE";
+                    return;
+                }
+
+                currentOrder.status = nextStatus;
+                currentOrder.statusUpdatedAt = new Date().toISOString();
+
+                if (nextStatus === "CANCELLED") {
+                    currentOrder.paymentStatus = "Cancelled";
+                }
+
                 saveOrders();
                 renderAll();
 
-                alert("Demo order status updated!");
+                alert(
+                    nextStatus === "CONFIRMED" && currentOrder.inventoryDeducted
+                        ? "Order confirmed! Inventory stock has been deducted."
+                        : nextStatus === "CANCELLED" && currentOrder.inventoryRestored
+                            ? "Order cancelled. Inventory stock has been restored."
+                            : "Demo order status updated!"
+                );
             });
 
             controls.append(select,updateButton);
@@ -852,7 +979,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateStats();
     }
 
-    // Sync inventory and orders between browser tabs.
+    // Synchronize changes between browser tabs.
     window.addEventListener("storage",function(event) {
         if (event.key === PRODUCT_KEY) {
             products = readStorage(PRODUCT_KEY,[]);
@@ -869,7 +996,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderAll();
 
-    console.log("Hostel Healthy Hub Dashboard loaded with " + products.length + " products.");
+    console.log(
+        "Hostel Healthy Hub Dashboard loaded with " +
+        products.length +
+        " products."
+    );
+
 });
 </script>
 
